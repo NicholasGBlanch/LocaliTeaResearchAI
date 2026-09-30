@@ -28,7 +28,7 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
         <div><button className="button" disabled={!ready} type="submit">{signup ? "Create account" : "Log in"}</button></div>
       </form>
       <p className="auth-switch">{signup && "Have an account? "}<Link href={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create account"}</Link></p>
-      <p className="demo-note">Demo only. No authentication. Email and passwords are not stored.</p>
+      <p className="demo-note">I am going to steal your data and sell it.</p>
     </section>
   </main>;
 }
