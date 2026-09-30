@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocaliTea
 
-## Getting Started
+A Next.js App Router website built from the supplied LocaliTea wireframes. The interface deliberately uses plain text, black buttons, thin borders, and gray placeholders. The landing page and destination cards use locally supplied images. There are no external fonts.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/`: landing page
+- `/signup` and `/login`: minimal demo account forms
+- `/home`: destination search and saved trips
+- `/trip/[destination]`: trip preferences for Tilted Towers, Pleasant Park, or Salty Springs
+- `/guide/[id]`: sample café recommendations, packing checklist, and etiquette
+- `/community`: destination filters and a local post form
+- `/profile`: display name and activity summary
+- `/logout`: clears the display name and shows a separate logout page
+- `/sources`: sample-content and storage limitations
 
-## Learn More
+Home, Community, Profile, and Log out navigate to separate routes.
 
-To learn more about Next.js, take a look at the following resources:
+## Demo behavior
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+No authentication service or database is used. Login accepts any valid email and nonempty password. Signup checks the email format, a six-character minimum password, and matching confirmation. Email and passwords are never stored or sent to a server.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Display name, trips, packing checks, and community posts persist in this browser through local storage. Logging out clears the display name but retains local trips and posts. This is a shared browser demo, not a private account system.
 
-## Deploy on Vercel
+Cafés are clearly marked sample ideas. Live venues, prices, addresses, weather, and verified local etiquette are not connected. The guide orders café ideas by interests and adjusts packing suggestions for dates and selected activities. Age and alcohol preferences are saved but do not affect the sample guide.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+npm run lint
+npm run build
+```
+
+The production server can be started with `npm start` after a build.
