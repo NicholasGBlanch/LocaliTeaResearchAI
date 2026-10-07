@@ -1,9 +1,16 @@
-"use client";
-import { useEffect } from "react";
 import Link from "next/link";
-import { useLocalStore } from "@/components/local-store";
+
+// Explain that the preview has no account session to sign out of.
 export default function LogoutPage() {
-  const { ready, update } = useLocalStore();
-  useEffect(() => { if (ready) update(current => current.name ? { ...current, name: "" } : current); }, [ready, update]);
-  return <main id="main" className="page auth-page"><section className="auth-card centered"><h1>You’re logged out.</h1><p>Your trips are still saved in this browser.</p><Link className="button full-width" href="/">Back to LocaliTea </Link><Link className="guest-link" href="/login">Log in again</Link></section></main>;
+  return (
+    <main id="main" className="page auth-page">
+      <section className="auth-card centered">
+        <h1>Accounts are not available yet.</h1>
+        <p>There is no active account session in this preview.</p>
+        <Link className="button full-width" href="/home">
+          Explore destinations
+        </Link>
+      </section>
+    </main>
+  );
 }

@@ -1,39 +1,11 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
-import { getDestination, tripDates, type Trip } from "@/lib/data";
-import { useLocalStore } from "./local-store";
-import { InfoNote } from "./site-shell";
 
-const cafes = [
-  { name: "The neighborhood coffee bar", interest: "Coffee & tea", description: "An unhurried coffee, a window seat, and a little time to watch the world go by." },
-  { name: "A quiet little book café", interest: "Books & quiet corners", description: "A warm cup and a good book. The kind of corner you could stay in all afternoon." },
-  { name: "The artful bakery", interest: "Art & design", description: "Fresh pastries and thoughtful details for your next slow morning." },
-  { name: "The garden tea room", interest: "Nature", description: "A green little retreat for a cup of tea and a pause between adventures." },
-];
-
-function packingFor(trip: Trip) {
-  const days = Math.max(1, Math.round((Date.parse(trip.endDate) - Date.parse(trip.startDate)) / 86400000) + 1);
-  const month = Number(trip.startDate.slice(5, 7));
-  return [
-    { group: "Clothing", items: [{ id: "shoes", name: "Comfortable walking shoes", reason: "For all those little detours." }, { id: "outfits", name: `${Math.min(days, 7)} mix-and-match outfits`, reason: days > 7 ? `For ${days} days away, plan to do laundry.` : `A starting point for your ${days}-day trip.` }, { id: "layers", name: month >= 5 && month <= 9 ? "A light extra layer" : "Warm, versatile layers", reason: "A seasonal starting point; check the forecast before packing." }] },
-    { group: "Gear", items: [{ id: "bottle", name: "Reusable water bottle", reason: "A handy companion for days out." }, { id: "charger", name: "Phone charger & suitable adapter", reason: "Check compatibility with your destination." }, ...(trip.activities.includes("Hiking") ? [{ id: "hiking", name: "Daypack & trail-appropriate gear", reason: "For the hiking you have planned." }] : []), ...(trip.activities.includes("Cycling") ? [{ id: "cycling", name: "Cycling essentials", reason: "Plan a helmet and any gear your rental won’t provide." }] : []), ...(trip.interests.includes("Photography") ? [{ id: "camera", name: "Camera & spare battery", reason: "For those moments you want to keep." }] : [])] },
-    { group: "Documents", items: [{ id: "documents", name: "Travel documents & booking details", reason: "Check your own entry requirements before departure." }] },
-  ];
-}
-
-export function GuideContent({ id }: { id: string }) {
-  const { data, ready, update } = useLocalStore();
-  const [showAll, setShowAll] = useState(false);
-  const trip = data.trips.find(item => item.id === id);
-  if (!ready) return <main id="main" className="page loading-state">Opening your little guide…</main>;
-  const destination = trip && getDestination(trip.destination);
-  if (!trip || !destination) return <main id="main" className="page auth-page"><div className="empty-state"><h1>Trip not found</h1><p>Guides are saved in the browser where you create them.</p><Link href="/home" className="button">Plan a trip </Link></div></main>;
-  const packing = packingFor(trip);
-  const packed = data.packed[id] || [];
-  const total = packing.reduce((count, group) => count + group.items.length, 0);
-  const packedCount = packing.flatMap(group => group.items).filter(item => packed.includes(item.id)).length;
-  const sortedCafes = [...cafes].sort((a, b) => Number(trip.interests.includes(b.interest)) - Number(trip.interests.includes(a.interest)));
-  function toggle(item: string) { update(current => { const list = current.packed[id] || []; return { ...current, packed: { ...current.packed, [id]: list.includes(item) ? list.filter(value => value !== item) : [...list, item] } }; }); }
-  return <main id="main" className="page guide-page"><div className="guide-heading"><div className="page-heading"><h1>{destination.name} guide</h1><p className="guide-dates">{tripDates(trip)}<span>·</span><Link href={`/trip/${destination.slug}?edit=${trip.id}`}>Edit trip</Link></p></div></div><InfoNote /><section className="section-space"><div className="section-heading"><div><h2>Café recommendations</h2></div><span className="pill">{trip.budget} · {"$".repeat(["Budget", "Moderate", "Expensive", "Luxury"].indexOf(trip.budget) + 1)}</span></div><div className="limited-note">A taste of what’s to come: these are illustrative café ideas, not real or verified venues. Live listings, addresses, and prices aren’t connected yet.</div><div className="cafe-list">{sortedCafes.slice(0, showAll ? cafes.length : 2).map(cafe => <article className="cafe-card" key={cafe.name}><div className="cafe-placeholder">[photo]</div><div className="cafe-body"><h3>{cafe.name}</h3><p>{cafe.description}</p><div className="cafe-reason">{trip.interests.includes(cafe.interest) ? `Matches your interest in ${cafe.interest.toLowerCase()}.` : `A little inspiration for your ${destination.name} trip.`} {trip.budget} preference noted; pricing unverified.</div><span className="source-line">Source: LocaliTea demo · Address unavailable · Not verified</span>{trip.allergies.length > 0 && <p className="allergy-note">Your allergy reminder: {trip.allergies.join(", ")}. Discuss these with the venue; allergen-free food cannot be guaranteed.</p>}</div></article>)}</div><button className="button button-outline" type="button" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer cafés" : "Show more cafés"}</button></section><section className="guide-accordions"><details className="guide-accordion" open><summary><span className="accordion-icon sage"></span><span><strong>Packing list</strong><small>A little preparation for the days ahead.</small></span><span className="packing-count">{packedCount}/{total} packed</span></summary><div className="accordion-body"><div className="limited-note">Live weather isn’t connected. These are general seasonal ideas; check your forecast before departure.</div><div className="packing-grid">{packing.map(group => <div key={group.group}><h3>{group.group}</h3>{group.items.map(item => <label className={`packing-item ${packed.includes(item.id) ? "packed" : ""}`} key={item.id}><input type="checkbox" checked={packed.includes(item.id)} onChange={() => toggle(item.id)} /><span><strong>{item.name}</strong><small>{item.reason}</small></span></label>)}</div>)}</div><p className="field-hint">This list may not cover everything you need.</p></div></details><details className="guide-accordion"><summary><span className="accordion-icon peach"></span><span><strong>Social customs and etiquette</strong><small>A little consideration goes a long way.</small></span></summary><div className="accordion-body"><div className="limited-note">General planning prompts, not verified customs for {destination.name}. Local practices may vary by region and situation.</div><article className="custom-item"><h3>Start with a greeting</h3><p>Learn a few everyday greetings and observe how people around you use them. Ask when you’re unsure.</p><small>Source: LocaliTea demo editorial content · Not locally verified</small></article><article className="custom-item"><h3>Check before you tip</h3><p>Look at your bill for service charges and ask your host about local tipping expectations.</p><small>Source: LocaliTea demo editorial content · Not locally verified</small></article><article className="custom-item"><h3>Be a thoughtful guest</h3><p>Follow posted signs, respect quiet spaces, and ask permission before photographing someone.</p><small>Source: LocaliTea demo editorial content · Not locally verified</small></article></div></details>{trip.safety.length > 0 && <details className="guide-accordion"><summary><span className="accordion-icon blue"></span><span><strong>Your planning reminders</strong><small>Based on the preferences you shared.</small></span></summary><div className="accordion-body">{trip.safety.map(preference => <p className="custom-item" key={preference}><strong>{preference}</strong> — Confirm this with the venue or your accommodation before making plans.</p>)}</div></details>}</section></main>;
+// Explain why guides are unavailable and link back to destinations.
+export function GuideContent() {
+  return (
+    <main id="main" className="page">
+      <h1>Guides are not available yet.</h1>
+      <Link href="/home">Explore destinations</Link>
+    </main>
+  );
 }

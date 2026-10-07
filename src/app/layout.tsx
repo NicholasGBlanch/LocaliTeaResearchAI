@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-shell";
-import { LocalStore } from "@/components/local-store";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,10 +7,19 @@ export const metadata: Metadata = {
   description: "Cafés, packing list and local etiquette in one place.",
 };
 
+// Wrap every page with shared navigation and a skip-to-content link.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body><LocalStore><a className="skip-link" href="#main">Skip to content</a><div className="site-frame"><SiteHeader />{children}</div></LocalStore></body>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <div className="site-frame">
+          <SiteHeader />
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

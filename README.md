@@ -1,43 +1,34 @@
 # LocaliTea
 
-A Next.js App Router website built from the supplied LocaliTea wireframes. The interface deliberately uses plain text, black buttons, thin borders, and gray placeholders. The landing page and destination cards use locally supplied images. There are no external fonts.
+A Next.js frontend preview for travel planning, café ideas, packing lists, and community stories.
 
 ## Run locally
 
+Use Node 22.18 or newer, then:
+
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. No database, Docker, credentials, or environment setup is needed.
 
-## Pages
+## Current behavior
 
-- `/`: landing page
-- `/signup` and `/login`: minimal demo account forms
-- `/home`: destination search and saved trips
-- `/trip/[destination]`: trip preferences for Tilted Towers, Pleasant Park, or Salty Springs
-- `/guide/[id]`: sample café recommendations, packing checklist, and etiquette
-- `/community`: destination filters and a local post form
-- `/profile`: display name and activity summary
-- `/logout`: clears the display name and shows a separate logout page
-- `/sources`: sample-content and storage limitations
+Destination search, trip preference inputs, and sample community filters work. Accounts, saving trips and packing checks, and publishing posts are not connected; their actions are disabled. Form entries are not persisted. Browser storage is not used.
 
-Home, Community, Profile, and Log out navigate to separate routes.
+Café ideas, travel guidance, and community samples are illustrative content.
 
-## Demo behavior
+## Adding a database later
 
-No authentication service or database is used. Login accepts any valid email and nonempty password. Signup checks the email format, a six-character minimum password, and matching confirmation. Email and passwords are never stored or sent to a server.
-
-Display name, trips, packing checks, and community posts persist in this browser through local storage. Logging out clears the display name but retains local trips and posts. This is a shared browser demo, not a private account system.
-
-Cafés are clearly marked sample ideas. Live venues, prices, addresses, weather, and verified local etiquette are not connected. The guide orders café ideas by interests and adjusts packing suggestions for dates and selected activities. Age and alcohol preferences are saved but do not affect the sample guide.
+There is currently no database integration or placeholder data layer. A backend, database, and account system can be implemented when needed and connected to the existing screens.
 
 ## Checks
 
 ```sh
-npm run lint
-npm run build
+npm run check
 ```
 
-The production server can be started with `npm start` after a build.
+This runs lint, TypeScript checks, and a production build. Run `npm start` after a build to use the production server locally.
+
+Pages live in `src/app/`, reusable UI in `src/components/`, and sample content in `src/lib/data.ts`. Read `AGENTS.md` before changing framework code.
