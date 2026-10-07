@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocaliTea
 
-## Getting Started
+A Next.js frontend preview for travel planning, café ideas, packing lists, and community stories.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node 22.18 or newer, then:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. No database, Docker, credentials, or environment setup is needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current behavior
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Destination search, trip preference inputs, and sample community filters work. Accounts, saving trips and packing checks, and publishing posts are not connected; their actions are disabled. Form entries are not persisted. Browser storage is not used.
 
-## Learn More
+Café ideas, travel guidance, and community samples are illustrative content.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a database later
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+There is currently no database integration or placeholder data layer. A backend, database, and account system can be implemented when needed and connected to the existing screens.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checks
 
-## Deploy on Vercel
+```sh
+npm run check
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This runs lint, TypeScript checks, and a production build. Run `npm start` after a build to use the production server locally.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pages live in `src/app/`, reusable UI in `src/components/`, and sample content in `src/lib/data.ts`. Read `AGENTS.md` before changing framework code.
