@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-shell";
+import { getCurrentUser } from "@/lib/auth/session";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
 };
 
 // Wrap every page with shared navigation and a skip-to-content link.
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // If the database is unreachable, render the header as signed out and let
+  // the page's own error boundary explain the problem.
+  const user = await getCurrentUser().catch(() => null);
   return (
     <html lang="en">
       <body>
@@ -16,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <div className="site-frame">
-          <SiteHeader />
+          <SiteHeader signedIn={Boolean(user)} />
           {children}
         </div>
       </body>
