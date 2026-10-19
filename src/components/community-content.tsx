@@ -1,19 +1,20 @@
 "use client";
 import { useState } from "react";
-import {
-  destinations,
-  getDestination,
-  samplePosts,
-  formatDate,
-} from "@/lib/data";
+import { samplePosts, formatDate } from "@/lib/data";
 import { InfoNote } from "./site-shell";
 
 // Filter sample community posts by destination.
-export function CommunityContent() {
+export function CommunityContent({
+  countries,
+}: {
+  countries: { slug: string; name: string }[];
+}) {
   const [filter, setFilter] = useState("all");
   const posts = samplePosts.filter(
     (post) => filter === "all" || post.destination === filter,
   );
+  const countryName = (slug: string) =>
+    countries.find((country) => country.slug === slug)?.name ?? slug;
 
   return (
     <main id="main" className="page community-page">
@@ -27,9 +28,9 @@ export function CommunityContent() {
             onChange={(event) => setFilter(event.target.value)}
           >
             <option value="all">All destinations</option>
-            {destinations.map((destination) => (
-              <option value={destination.slug} key={destination.slug}>
-                {destination.name}, {destination.country}
+            {countries.map((country) => (
+              <option value={country.slug} key={country.slug}>
+                {country.name}
               </option>
             ))}
           </select>
@@ -49,7 +50,7 @@ export function CommunityContent() {
                 <div>
                   <h2>{post.name}</h2>
                   <p>
-                    {getDestination(post.destination)?.name} <span>·</span>{" "}
+                    {countryName(post.destination)} <span>·</span>{" "}
                     {formatDate(post.date)}
                   </p>
                 </div>

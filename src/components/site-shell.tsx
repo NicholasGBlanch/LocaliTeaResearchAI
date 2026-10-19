@@ -1,18 +1,34 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 
-// Choose navigation links based on the current page.
-export function SiteHeader() {
+// Choose navigation links based on the current page and session.
+export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const path = usePathname();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
   const publicPage = ["/", "/login", "/signup", "/logout"].includes(path);
+
+  async function logOut() {
+    setLoggingOut(true);
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }).catch(() => null);
+    setLoggingOut(false);
+    router.push("/logout");
+    router.refresh();
+  }
+
   return (
     <header className="site-header">
-      <Link className="brand" href={publicPage ? "/" : "/home"}>
+      <Link className="brand" href={signedIn ? "/home" : "/"}>
         LocaliTea
       </Link>
       <nav aria-label="Main navigation" className="main-nav">
-        {publicPage ? (
+        {!signedIn && publicPage ? (
           <>
             {path !== "/login" && <Link href="/login">Log in</Link>}
             {path !== "/signup" && (
@@ -38,13 +54,26 @@ export function SiteHeader() {
             >
               Community
             </Link>
-            <Link
-              href="/profile"
-              aria-current={path === "/profile" ? "page" : undefined}
-            >
-              Profile
-            </Link>
-            <Link href="/login">Log in</Link>
+            {signedIn ? (
+              <>
+                <Link
+                  href="/profile"
+                  aria-current={path === "/profile" ? "page" : undefined}
+                >
+                  Profile
+                </Link>
+                <button
+                  type="button"
+                  className="link-button"
+                  onClick={logOut}
+                  disabled={loggingOut}
+                >
+                  {loggingOut ? "Logging out…" : "Log out"}
+                </button>
+              </>
+            ) : (
+              <Link href="/login">Log in</Link>
+            )}
           </>
         )}
       </nav>

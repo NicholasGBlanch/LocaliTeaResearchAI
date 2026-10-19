@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = { title: "Sources & limits" };
 
-// Explain the preview's data sources and limitations.
+// Explain where LocaliTea's information comes from and its limits.
 export default function SourcesPage() {
   return (
     <main id="main" className="page sources-page">
@@ -10,34 +10,80 @@ export default function SourcesPage() {
         <h1>Sources &amp; limits</h1>
       </section>
       <div className="prose-card">
-        <h2>A preview with sample content</h2>
+        <h2>Where the information comes from</h2>
+        <ul className="note-list">
+          <li>
+            <strong>Cafés:</strong>{" "}
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{" "}
+            (© OpenStreetMap contributors, ODbL), read through the Overpass API,
+            and café listings from{" "}
+            <a href="https://en.wikivoyage.org">Wikivoyage</a> city articles
+            (CC BY-SA). Nearby parks, galleries, bookshops, viewpoints, public
+            transport and nightlife also come from OpenStreetMap.
+          </li>
+          <li>
+            <strong>Customs and etiquette:</strong> the “Respect” and
+            “Tipping” sections of Wikivoyage country articles, and the “Laws and
+            cultural differences” section of{" "}
+            <a href="https://www.gov.uk/foreign-travel-advice">
+              GOV.UK foreign travel advice
+            </a>{" "}
+            (Open Government Licence v3.0).
+          </li>
+          <li>
+            <strong>Weather:</strong>{" "}
+            <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0): a live
+            forecast for trips starting within 16 days, and typical conditions
+            from ten years of historical data otherwise.
+          </li>
+          <li>
+            <strong>Packing evidence:</strong> health and insurance passages from
+            GOV.UK travel advice and Wikivoyage, and plug types from Wikipedia’s{" "}
+            <a href="https://en.wikipedia.org/wiki/Mains_electricity_by_country">
+              Mains electricity by country
+            </a>{" "}
+            (CC BY-SA). Each item shows the text it is based on.
+          </li>
+          <li>
+            <strong>LocaliTea team notes:</strong> a few notes written by the
+            team are labelled as such and are not linked to an external source.
+          </li>
+        </ul>
+        <h2>How it is collected</h2>
         <p>
-          LocaliTea is a travel-planning preview. Café ideas are illustrative,
-          not actual business listings or verified recommendations. Venue
-          addresses, opening hours, prices, and live weather are not connected.
-        </p>
-        <h2>Planning features</h2>
-        <p>
-          You can explore destinations and try the trip preference form. Saving
-          trips, generating saved guides, and saving packing checks are not
-          available yet.
+          LocaliTea only uses documented public APIs or public pages whose
+          robots.txt allows automated access. It identifies itself, sends one
+          request at a time, and stores where and when each record was
+          retrieved. Data is reused while fresh (cafés for 14 days, etiquette
+          and packing evidence for 30 days, climate data for 180 days) and
+          refreshed when you generate a guide after that.
         </p>
         <h2>Double-check the important things</h2>
         <p>
-          Confirm travel details with official destination resources and the
-          venues themselves. Allergy reminders do not mean a venue is
-          allergen-free. Customs, etiquette, and packing suggestions are general
-          guidance.
+          Café details change: places close, move or change their hours. Our
+          sources have no ratings, and only some Wikivoyage listings have a
+          price level. Weather averages are not forecasts. Customs vary by
+          region, community and situation, and GOV.UK advice is written for
+          British travellers. Confirm anything important with official sources
+          and the venues themselves.
         </p>
-        <h2>Sample community stories</h2>
+        <h2>Allergies</h2>
         <p>
-          The community currently contains labeled sample posts. Publishing
+          Allergy reminders never mean a venue is allergen-free. When a listing
+          says a café offers gluten-free, lactose-free or vegan options, we say
+          so, but you still need to ask staff about your allergies.
+        </p>
+        <h2>Your information</h2>
+        <p>
+          Your preferences and trips are stored in your account so you can come
+          back to them. They are used only to tailor your guide and are never
+          sent to the data sources: LocaliTea asks the sources about
+          destinations, not about you.
+        </p>
+        <h2>Community</h2>
+        <p>
+          The community currently contains labelled sample posts. Publishing
           stories is not available yet.
-        </p>
-        <h2>Accounts and saved information</h2>
-        <p>
-          Accounts and saving are not connected yet. Form entries are not saved
-          or submitted.
         </p>
         <Link className="button" href="/home">
           Back to exploring
