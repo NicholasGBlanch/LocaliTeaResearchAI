@@ -13,6 +13,21 @@ export default function SourcesPage() {
         <h2>Where the information comes from</h2>
         <ul className="note-list">
           <li>
+            <strong>World map:</strong>{" "}
+            <a href="https://www.naturalearthdata.com/">Natural Earth</a>{" "}
+            country boundaries, populated places, and satellite-derived{" "}
+            <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/">land cover and shaded relief</a>{" "}
+            (public domain), with
+            additional settlement coordinates from{" "}
+            <a href="https://www.geonames.org/">GeoNames</a>{" "}
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+            The local snapshots are projected and simplified for display; city
+            pins are a selection of capitals and larger settlements, not a live
+            travel ranking. Boundaries follow Natural Earth’s default treatment
+            of disputed territories. Flag artwork is from{" "}
+            <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT).
+          </li>
+          <li>
             <strong>Cafés:</strong>{" "}
             <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{" "}
             (© OpenStreetMap contributors, ODbL), read through the Overpass API,

@@ -1,0 +1,27 @@
+{
+  "dataset": "Natural Earth I with Shaded Relief and Water",
+  "version": "3.2.0",
+  "scale": "1:50 million",
+  "source": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/",
+  "download": "https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_SR_W.zip",
+  "license": "Public domain",
+  "sourceSha256": "22a4d66193002df6d4f1fa59655196cde48eba232fd7f60ed2f3bba5004a65ee",
+  "projection": {
+    "name": "geoNaturalEarth1",
+    "viewBox": [
+      0,
+      0,
+      1600,
+      760
+    ],
+    "scale": 291.24659198138437,
+    "translate": [
+      796.9985643270641,
+      429.8797747501669
+    ]
+  },
+  "width": 3200,
+  "height": 1520,
+  "bytes": 601652,
+  "imageSha256": "f526f0b6f822a5c1e7a8f3bf826b38281d5a0f3f59c9bb3802022764026190e8"
+}

@@ -1,0 +1,6 @@
+ .dialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#f4f6f1;color:#2b3c35;overflow:hidden}
+.dialog[open]{display:flex;flex-direction:column}.dialog::backdrop{background:#f4f6f1}
+.bar{display:flex;flex:0 0 44px;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border-bottom:1px solid #dfe5d8;background:#fff}
+.bar button{min-height:40px;padding:0;border:0;background:transparent;color:#466e54;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer}.bar button:focus-visible{outline:2px solid #517f94;outline-offset:2px}
+.bar h2{margin:0;color:#73816a;font-family:inherit;font-weight:600;font-size:12px;line-height:1.4}.frame{display:block;flex:1;min-height:0;width:100%;border:0;background:#f4f6f1}
+.unavailable{margin:auto;padding:24px;text-align:center}@media(max-width:600px){.bar{padding:0 14px}}

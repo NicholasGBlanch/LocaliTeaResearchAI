@@ -1,0 +1,40 @@
+digraph LocaliTea {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.32",ranksep="0.55",fontname="DejaVu Sans",label="LocaliTea Travel Research Agent\nSolid blue = implemented in this update   |   Dashed = planned",labelloc=t,fontsize=17];
+ node [shape=box,style="rounded,filled",fillcolor="#E5F3FF",color="#7DB7DE",fontcolor="#173F5F",fontname="DejaVu Sans",fontsize=12,margin="0.15,0.12"];
+ edge [color="#6DA7CD",arrowsize=0.7];
+ UI [label="LocaliTea Travel Research page\nTrip form, strict mode switches, cards and Swiss map"];
+ Gate [label="Server permission gate\nConsent + date, preference and mode validation"];
+ Loop [label="LLM agent loop via OpenRouter\nSelect → execute → observe → answer\nMax 5 model calls / 4 top-level tool calls"];
+ Skill [label="Reusable travel research skill\nVersioned instructions loaded per run"];
+ Dispatcher [label="Allowlisted HTTPS tool dispatcher\nArgument validation + timeouts"];
+ Journey [label="Swiss journey planning tool\nEnabled modes only → sources → gaps and Swiss geometry"];
+ Location [label="Location lookup\nOpen-Meteo / GeoNames"];
+ Transit [label="Swiss transit connections\ntransport.opendata.ch"];
+ Trace [label="Timestamped run trace\nLLM selections, inputs, observations, errors\nReturned to browser; export JSON or Markdown"];
+ MCP [label="MCP server integration",style="rounded,dashed",fillcolor="white"];
+ Sub [label="Connection checking subagent",style="rounded,dashed",fillcolor="white"];
+ Memory [label="Persistent preferences and trip retrieval\nApproval before saving sensitive data",style="rounded,dashed",fillcolor="white"];
+ Future [label="Live flight offers and ride quotes",style="rounded,dashed",fillcolor="white"];
+ UI -> Gate -> Loop;
+ Skill -> Loop;
+ Loop -> Dispatcher;
+ Dispatcher -> Journey [dir=both];
+ Dispatcher -> Location [dir=both];
+ Dispatcher -> Transit [dir=both];
+ Dispatcher -> Loop [constraint=false,label="observations"];
+ Loop -> UI [constraint=false,label="answer + trace"];
+ Gate -> Trace [style=dotted];
+ Loop -> Trace [style=dotted];
+ Skill -> Trace [style=dotted];
+ Dispatcher -> Trace [style=dotted];
+ Loop -> Sub [style=dashed,dir=both];
+ Loop -> Memory [style=dashed,dir=both];
+ Dispatcher -> MCP [style=dashed];
+ MCP -> Future [style=dashed];
+ {rank=same;Skill;Gate;}
+ {rank=same;Journey;Location;Transit;}
+ {rank=same;Loop;Trace;}
+ Location -> Sub [style=invis];
+ Transit -> Memory [style=invis];
+ {rank=same;Sub;Memory;MCP;}
+}

@@ -1,0 +1,11 @@
+:global(.site-frame):has(.assistantPage) {
+  --map-ocean: #f4f6f1;
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  border: 0;
+  background: #f4f6f1;
+}
+.assistantPage { height: calc(100svh - 68px); min-height: 420px; background: #f4f6f1; }
+.assistantFrame { display: block; border: 0; width: 100%; height: 100%; background: #f4f6f1; }
+@media(max-width:480px) { .assistantPage { height: calc(100svh - 64px); } }

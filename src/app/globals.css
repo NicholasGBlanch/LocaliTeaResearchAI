@@ -752,6 +752,15 @@ ul.cafe-reason {
 .skip-link:focus {
   top: 10px;
 }
+/* Only the map homepage uses the full viewport. Other routes keep their frame. */
+.site-frame:has(.world-homepage) {
+  --map-ocean: #aed5e6;
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  border: 0;
+  background: var(--map-ocean);
+}
 @media (min-width: 1300px) {
   .site-frame {
     max-width: 1080px;

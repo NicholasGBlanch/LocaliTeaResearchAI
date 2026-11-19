@@ -1,0 +1,178 @@
+{
+  "belgium": {
+    "settlements": 12472,
+    "populationKnown": 2716,
+    "initialCities": 10,
+    "outlines": 32,
+    "railwayFeatures": 985,
+    "passengerStops": 564,
+    "airports": 4,
+    "internationalAirports": 4,
+    "domesticAirports": 0,
+    "sourceChecks": {
+      "settlements": 12472,
+      "populationKnown": 2716,
+      "municipalPopulationRepresentatives": 550,
+      "officialMunicipalities": 565,
+      "nationalMunicipalPopulationSum": 11867634,
+      "initialCities": 10,
+      "cityBoundaries": 32,
+      "stations": 564,
+      "airports": 4,
+      "internationalAirports": 4,
+      "domesticAirports": 0,
+      "railwaySegments": 985,
+      "multiSourceSettlements": 2707,
+      "ngiSectionNameMatches": 2650,
+      "osmNameMatches": 0,
+      "osmAddedSettlements": 0,
+      "verifiedFoundations": 1,
+      "germanLanguageMunicipalities": 9,
+      "bilingualBrusselsMunicipalities": 19
+    },
+    "files": {
+      "manifest.json": {
+        "bytes": 5356,
+        "sha256": "16f1fb299202d3923e2a519957462dce3f8eff914c54e8c065f1d1b0dea14fe1"
+      },
+      "settlements.json": {
+        "bytes": 12872313,
+        "sha256": "f48ba0e084a7e6c87ed1cb92a6bf5ae7e0a80ce647da856d3ffbb8967a97184d"
+      },
+      "country.geojson": {
+        "bytes": 208202,
+        "sha256": "ec1d8c070372d4438df25711e6926fec32a324c9f86bbaf03b565b141c8db75e"
+      },
+      "languages.geojson": {
+        "bytes": 465408,
+        "sha256": "ac8405603200cb2408af35cb13f386463aaacd63326415e7b1bbfd57b2bae0a5"
+      },
+      "city-boundaries.geojson": {
+        "bytes": 254756,
+        "sha256": "0d963ab73d650629da8afdc7a7be43bb104f4d619093d34bf30f03fd6ef741c5"
+      },
+      "railways.geojson": {
+        "bytes": 850849,
+        "sha256": "621bd69542a6998e08d997efbb5022395b7c86836fc5e5b1453561c22280f047"
+      },
+      "access.json": {
+        "bytes": 796022,
+        "sha256": "40c26025e54d6e4b41828a25cb9cd1655441813ee5a5f58a5720b7ec4e837ccb"
+      }
+    }
+  },
+  "south-africa": {
+    "settlements": 14050,
+    "populationKnown": 3620,
+    "initialCities": 76,
+    "outlines": 156,
+    "railwayFeatures": 11873,
+    "passengerStops": 479,
+    "airports": 19,
+    "internationalAirports": 9,
+    "domesticAirports": 10,
+    "sourceChecks": {
+      "settlements": 14050,
+      "populationKnown": 3620,
+      "initialCities": 76,
+      "cityBoundaries": 156,
+      "languageAreas": 234,
+      "airports": 19,
+      "internationalAirports": 9,
+      "domesticAirports": 10,
+      "stations": 479,
+      "railwaySegments": 11873,
+      "osmLinkedRecords": 1292,
+      "osmAddedRecords": 1442,
+      "verifiedFoundations": 4,
+      "census2022AdministrativeContexts": 13794
+    },
+    "files": {
+      "manifest.json": {
+        "bytes": 5450,
+        "sha256": "1d00e051b6814973fd8cd4a8bcfafd9f6911835a34e62904b70152afc14b710f"
+      },
+      "settlements.json": {
+        "bytes": 22639124,
+        "sha256": "d5988718af0377f511138140f50e3964e4f9d8577789f14468fb8ed32f907bb4"
+      },
+      "country.geojson": {
+        "bytes": 172225,
+        "sha256": "4c4ddff8d63032b6038f49c6b5b4cd5c3f70dafaed6e9b4fb4a48b1eac3f25b2"
+      },
+      "languages.geojson": {
+        "bytes": 1251952,
+        "sha256": "44824ef6ec391824fa95434bcb1a24d845640976ffd4257e3c45b0ccde817483"
+      },
+      "city-boundaries.geojson": {
+        "bytes": 458275,
+        "sha256": "7bb3161237434001a67c0f307a6003d93b3b19cc9770c46c984ed6e1148a0cd3"
+      },
+      "railways.geojson": {
+        "bytes": 3833597,
+        "sha256": "0c6cdde1e5f33fb258b5c5b8d63330441eccb6f33b1c8092f053ef81a0670f3d"
+      },
+      "access.json": {
+        "bytes": 971452,
+        "sha256": "e6762ec7fe7765330439774a6accef39e8fdbe858a861526fa21dcfbe2053bb7"
+      }
+    }
+  },
+  "argentina": {
+    "settlements": 21421,
+    "populationKnown": 2385,
+    "initialCities": 88,
+    "outlines": 140,
+    "railwayFeatures": 14673,
+    "passengerStops": 1180,
+    "airports": 48,
+    "internationalAirports": 21,
+    "domesticAirports": 27,
+    "sourceChecks": {
+      "settlements": 21421,
+      "populationKnown": 2385,
+      "officialPopulationCenters": 2136,
+      "multiSourceSettlements": 9029,
+      "officialLocalitiesAdded": 507,
+      "osmLocalitiesAdded": 6373,
+      "initialCities": 88,
+      "cityBoundaries": 140,
+      "officialLocalityBoundaries": 2,
+      "airports": 48,
+      "stations": 1180,
+      "officialStationCrossChecks": 568,
+      "railwaySegments": 14673,
+      "verifiedFoundations": 4
+    },
+    "files": {
+      "manifest.json": {
+        "bytes": 5060,
+        "sha256": "d6944229f1727ce63561ffdfc95783457889a190a02cddf158fc7ace2ab8ad2a"
+      },
+      "settlements.json": {
+        "bytes": 24103445,
+        "sha256": "cdbe5ebe3be78d2c0dbad92014b9c3d919de5ca4ff3985324f1c3f9fdce2dd12"
+      },
+      "country.geojson": {
+        "bytes": 107393,
+        "sha256": "1cb43afcd3c971fa143ff3da06e81878752aac9e772f901ffa8c18a2a52627e2"
+      },
+      "languages.geojson": {
+        "bytes": 242119,
+        "sha256": "4db9d522829e277912ca12da12e4c4bc74dbe0bf6bc2ecfaabb95dc5760b5208"
+      },
+      "city-boundaries.geojson": {
+        "bytes": 135137,
+        "sha256": "d742b80f7e11b20f914d149c8f478053ea73a08820d81807c0c960ea89df0b23"
+      },
+      "railways.geojson": {
+        "bytes": 4278680,
+        "sha256": "c8e599edefa94c882cd4fcb97359a1a6bdedf095b7bb88a8b84ec65680927eb5"
+      },
+      "access.json": {
+        "bytes": 1664305,
+        "sha256": "218cd3d10360427ec13db134d6198dfd0a9ff31dfd2d18f53f288affd9050a6d"
+      }
+    }
+  }
+}

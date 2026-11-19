@@ -1,0 +1,337 @@
+{
+  "dataset": "Natural Earth",
+  "version": "5.1.2",
+  "source": "https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson",
+  "license": "Public domain",
+  "hashes": {
+    "countries.geojson": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+    "places.geojson": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+  },
+  "worldViewBox": [
+    0,
+    0,
+    1600,
+    760
+  ],
+  "countries": 252,
+  "worldCountries": 251,
+  "exceptionalIdentifiers": [
+    {
+      "id": "NE-ESB",
+      "name": "Dhekelia Sovereign Base Area",
+      "naturalEarthCode": "ESB"
+    },
+    {
+      "id": "NE-SOL",
+      "name": "Somaliland",
+      "naturalEarthCode": "SOL"
+    },
+    {
+      "id": "NE-USG",
+      "name": "US Naval Base Guantanamo Bay",
+      "naturalEarthCode": "USG"
+    },
+    {
+      "id": "NE-CYN",
+      "name": "Northern Cyprus",
+      "naturalEarthCode": "CYN"
+    },
+    {
+      "id": "NE-CNM",
+      "name": "Cyprus No Mans Area",
+      "naturalEarthCode": "CNM"
+    },
+    {
+      "id": "NE-KAS",
+      "name": "Siachen Glacier",
+      "naturalEarthCode": "KAS"
+    },
+    {
+      "id": "NE-WSB",
+      "name": "Akrotiri Sovereign Base Area",
+      "naturalEarthCode": "WSB"
+    },
+    {
+      "id": "NE-SPI",
+      "name": "Southern Patagonian Ice Field",
+      "naturalEarthCode": "SPI"
+    },
+    {
+      "id": "NE-BRT",
+      "name": "Bir Tawil",
+      "naturalEarthCode": "BRT"
+    },
+    {
+      "id": "NE-PGA",
+      "name": "Spratly Islands",
+      "naturalEarthCode": "PGA"
+    },
+    {
+      "id": "NE-BJN",
+      "name": "Bajo Nuevo Bank (Petrel Is.)",
+      "naturalEarthCode": "BJN"
+    },
+    {
+      "id": "NE-SER",
+      "name": "Serranilla Bank",
+      "naturalEarthCode": "SER"
+    },
+    {
+      "id": "NE-SCR",
+      "name": "Scarborough Reef",
+      "naturalEarthCode": "SCR"
+    }
+  ],
+  "canonicalNameOverrides": [
+    {
+      "id": "NE-PGA",
+      "field": "ADMIN",
+      "name": "Spratly Islands",
+      "removedErroneousAlias": "Wake Island"
+    }
+  ],
+  "flaglessEntities": [
+    {
+      "id": "NE-WSB",
+      "name": "Akrotiri Sovereign Base Area"
+    },
+    {
+      "id": "NE-BJN",
+      "name": "Bajo Nuevo Bank"
+    },
+    {
+      "id": "NE-BRT",
+      "name": "Bir Tawil"
+    },
+    {
+      "id": "NE-ESB",
+      "name": "Dhekelia Cantonment"
+    },
+    {
+      "id": "NE-USG",
+      "name": "Guantanamo Bay Naval Base"
+    },
+    {
+      "id": "NE-SCR",
+      "name": "Scarborough Shoal"
+    },
+    {
+      "id": "NE-SER",
+      "name": "Serranilla Bank"
+    },
+    {
+      "id": "NE-KAS",
+      "name": "Siachen Glacier"
+    },
+    {
+      "id": "NE-SOL",
+      "name": "Somaliland"
+    },
+    {
+      "id": "NE-SPI",
+      "name": "Southern Patagonian Ice Field"
+    },
+    {
+      "id": "NE-PGA",
+      "name": "Spratly Islands"
+    },
+    {
+      "id": "NE-CYN",
+      "name": "Turkish Republic of Northern Cyprus"
+    },
+    {
+      "id": "NE-CNM",
+      "name": "United Nations Buffer Zone in Cyprus"
+    }
+  ],
+  "cityCoverageNotes": [
+    {
+      "id": "NE-ESB",
+      "name": "Dhekelia Cantonment",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "PS",
+      "name": "Palestine",
+      "cities": [
+        "Gaza City",
+        "Hebron"
+      ],
+      "capital": false
+    },
+    {
+      "id": "EH",
+      "name": "Western Sahara",
+      "cities": [
+        "Bir Lehlou"
+      ],
+      "capital": false,
+      "note": "The territory is disputed. Settlement coverage follows the boundary shown on this map."
+    },
+    {
+      "id": "MC",
+      "name": "Monaco",
+      "cities": [
+        "Monaco"
+      ],
+      "capital": true,
+      "note": "Monaco is a city-state; its districts are not separate cities."
+    },
+    {
+      "id": "NE-USG",
+      "name": "Guantanamo Bay Naval Base",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "VA",
+      "name": "Vatican City",
+      "cities": [
+        "Vatican City"
+      ],
+      "capital": true,
+      "note": "Vatican City is a city-state with no second city."
+    },
+    {
+      "id": "NE-CYN",
+      "name": "Turkish Republic of Northern Cyprus",
+      "cities": [
+        "Famagusta",
+        "Kyrenia"
+      ],
+      "capital": false
+    },
+    {
+      "id": "NE-CNM",
+      "name": "United Nations Buffer Zone in Cyprus",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-KAS",
+      "name": "Siachen Glacier",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-WSB",
+      "name": "Akrotiri Sovereign Base Area",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-SPI",
+      "name": "Southern Patagonian Ice Field",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-BRT",
+      "name": "Bir Tawil",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "AQ",
+      "name": "Antarctica",
+      "cities": [
+        "McMurdo Station",
+        "Esperanza Base"
+      ],
+      "capital": false
+    },
+    {
+      "id": "PN",
+      "name": "Pitcairn Islands",
+      "cities": [
+        "Adamstown"
+      ],
+      "capital": true,
+      "note": "Adamstown is the only inhabited settlement in the Pitcairn Islands."
+    },
+    {
+      "id": "TF",
+      "name": "French Southern and Antarctic Lands",
+      "cities": [
+        "Port-aux-Français"
+      ],
+      "capital": false,
+      "note": "Port-aux-Français is a research settlement; the territory has no permanent civilian population or major cities."
+    },
+    {
+      "id": "UM",
+      "name": "United States Minor Outlying Islands",
+      "cities": [],
+      "capital": false,
+      "note": "These islands have no civilian capital or permanent towns."
+    },
+    {
+      "id": "HM",
+      "name": "Heard Island and McDonald Islands",
+      "cities": [],
+      "capital": false,
+      "note": "There are no permanent residents, capital, or cities on these islands."
+    },
+    {
+      "id": "IO",
+      "name": "British Indian Ocean Territory",
+      "cities": [],
+      "capital": false,
+      "note": "This territory has military facilities rather than a civilian capital or major cities."
+    },
+    {
+      "id": "SG",
+      "name": "Singapore",
+      "cities": [
+        "Singapore"
+      ],
+      "capital": true,
+      "note": "Singapore is a city-state; its planning areas are not separate cities."
+    },
+    {
+      "id": "GS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "cities": [
+        "Grytviken"
+      ],
+      "capital": false,
+      "note": "Grytviken is a research-era settlement, not a major city; the territory has no permanent civilian population."
+    },
+    {
+      "id": "NE-PGA",
+      "name": "Spratly Islands",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-BJN",
+      "name": "Bajo Nuevo Bank",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-SER",
+      "name": "Serranilla Bank",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    },
+    {
+      "id": "NE-SCR",
+      "name": "Scarborough Shoal",
+      "cities": [],
+      "capital": false,
+      "note": "No permanent city or capital is recorded for this territory in the source datasets."
+    }
+  ]
+}

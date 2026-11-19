@@ -1,0 +1,1790 @@
+{
+  "source": {
+    "name": "GeoNames",
+    "url": "https://download.geonames.org/export/dump/cities500.zip",
+    "license": "CC-BY-4.0",
+    "retrievedAt": "2026-10-19",
+    "archiveSha256": "3f0949d068003cbb7e614275c5a28107a8f4c6b766f704b2bd317004d4cd0527",
+    "latestRecordDate": "2026-10-18",
+    "supplementaryArchives": [
+      {
+        "iso": "BL",
+        "url": "https://download.geonames.org/export/dump/BL.zip",
+        "retrievedAt": "2026-10-19",
+        "archiveSha256": "8775cf3650d761d1f87cc200494f189a061fbfd0e30b314035766ad961169df8"
+      },
+      {
+        "iso": "NF",
+        "url": "https://download.geonames.org/export/dump/NF.zip",
+        "retrievedAt": "2026-10-19",
+        "archiveSha256": "8b03856e260ee78d82e76b72957c387e8b58f0734c66e962087712925d86fd0f"
+      },
+      {
+        "iso": "NU",
+        "url": "https://download.geonames.org/export/dump/NU.zip",
+        "retrievedAt": "2026-10-19",
+        "archiveSha256": "eb54cd25b07c940df7def83584dde8c50b7f2ccc5e1b572fc38fe508e50e04c5"
+      }
+    ]
+  },
+  "countries": {
+    "SS": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Juba",
+      "cities": [
+        {
+          "geonamesId": 373303,
+          "name": "Juba",
+          "latitude": 4.85165,
+          "longitude": 31.58247,
+          "featureCode": "PPLC",
+          "population": 450000,
+          "sourceModifiedAt": "2020-07-12",
+          "capital": true
+        }
+      ]
+    },
+    "EH": {
+      "replaceCities": false,
+      "replaceCapital": false,
+      "capitalName": null,
+      "note": "The territory is disputed. Settlement coverage follows the boundary shown on this map.",
+      "cities": []
+    },
+    "MF": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Marigot",
+      "cities": [
+        {
+          "geonamesId": 3578851,
+          "name": "Marigot",
+          "latitude": 18.06819,
+          "longitude": -63.08302,
+          "featureCode": "PPLC",
+          "population": 5700,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3579247,
+          "name": "Grand-Case",
+          "latitude": 18.10476,
+          "longitude": -63.05358,
+          "featureCode": "PPLL",
+          "population": 6333,
+          "sourceModifiedAt": "2025-11-01",
+          "capital": false
+        }
+      ]
+    },
+    "SX": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Philipsburg",
+      "cities": [
+        {
+          "geonamesId": 3513392,
+          "name": "Philipsburg",
+          "latitude": 18.026,
+          "longitude": -63.04582,
+          "featureCode": "PPLC",
+          "population": 1400,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3513794,
+          "name": "Cul de Sac",
+          "latitude": 18.04852,
+          "longitude": -63.06513,
+          "featureCode": "PPLL",
+          "population": 8467,
+          "sourceModifiedAt": "2016-11-28",
+          "capital": false
+        }
+      ]
+    },
+    "KZ": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Astana",
+      "cities": [
+        {
+          "geonamesId": 1526273,
+          "name": "Astana",
+          "latitude": 51.1801,
+          "longitude": 71.44598,
+          "featureCode": "PPLC",
+          "population": 1544142,
+          "sourceModifiedAt": "2026-06-12",
+          "capital": true
+        }
+      ]
+    },
+    "LI": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Vaduz",
+      "cities": [
+        {
+          "geonamesId": 3042030,
+          "name": "Vaduz",
+          "latitude": 47.14151,
+          "longitude": 9.52154,
+          "featureCode": "PPLC",
+          "population": 5197,
+          "sourceModifiedAt": "2013-04-02",
+          "capital": true
+        },
+        {
+          "geonamesId": 3042041,
+          "name": "Schaan",
+          "latitude": 47.16498,
+          "longitude": 9.50867,
+          "featureCode": "PPLA",
+          "population": 5998,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "QA": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Doha",
+      "cities": [
+        {
+          "geonamesId": 290030,
+          "name": "Doha",
+          "latitude": 25.28545,
+          "longitude": 51.53096,
+          "featureCode": "PPLC",
+          "population": 344939,
+          "sourceModifiedAt": "2022-11-15",
+          "capital": true
+        },
+        {
+          "geonamesId": 289888,
+          "name": "Ar Rayyān",
+          "latitude": 25.29194,
+          "longitude": 51.42444,
+          "featureCode": "PPLA",
+          "population": 272465,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "SM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "San Marino",
+      "cities": [
+        {
+          "geonamesId": 3168070,
+          "name": "San Marino",
+          "latitude": 43.93667,
+          "longitude": 12.44639,
+          "featureCode": "PPLC",
+          "population": 4500,
+          "sourceModifiedAt": "2023-08-07",
+          "capital": true
+        },
+        {
+          "geonamesId": 3166645,
+          "name": "Serravalle",
+          "latitude": 43.96897,
+          "longitude": 12.48167,
+          "featureCode": "PPLA",
+          "population": 9258,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "TL": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Dili",
+      "cities": [
+        {
+          "geonamesId": 1645457,
+          "name": "Dili",
+          "latitude": -8.55861,
+          "longitude": 125.57361,
+          "featureCode": "PPLC",
+          "population": 150000,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 1636670,
+          "name": "Maliana",
+          "latitude": -8.99167,
+          "longitude": 125.21972,
+          "featureCode": "PPLA",
+          "population": 22000,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "BN": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Bandar Seri Begawan",
+      "cities": [
+        {
+          "geonamesId": 1820906,
+          "name": "Bandar Seri Begawan",
+          "latitude": 4.89035,
+          "longitude": 114.94006,
+          "featureCode": "PPLC",
+          "population": 64409,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 1820575,
+          "name": "Sengkurong",
+          "latitude": 4.88333,
+          "longitude": 114.83333,
+          "featureCode": "PPL",
+          "population": 40972,
+          "sourceModifiedAt": "2024-05-01",
+          "capital": false
+        }
+      ]
+    },
+    "MC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Monaco",
+      "note": "Monaco is a city-state; its districts are not separate cities.",
+      "cities": [
+        {
+          "geonamesId": 2993458,
+          "name": "Monaco",
+          "latitude": 43.73718,
+          "longitude": 7.42145,
+          "featureCode": "PPLC",
+          "population": 32965,
+          "sourceModifiedAt": "2025-12-13",
+          "capital": true
+        }
+      ]
+    },
+    "BI": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Gitega",
+      "cities": [
+        {
+          "geonamesId": 426272,
+          "name": "Gitega",
+          "latitude": -3.42708,
+          "longitude": 29.92463,
+          "featureCode": "PPLC",
+          "population": 64904,
+          "sourceModifiedAt": "2023-11-29",
+          "capital": true
+        }
+      ]
+    },
+    "AD": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Andorra la Vella",
+      "cities": [
+        {
+          "geonamesId": 3041563,
+          "name": "Andorra la Vella",
+          "latitude": 42.50779,
+          "longitude": 1.52109,
+          "featureCode": "PPLC",
+          "population": 20430,
+          "sourceModifiedAt": "2020-03-03",
+          "capital": true
+        },
+        {
+          "geonamesId": 3040051,
+          "name": "les Escaldes",
+          "latitude": 42.50729,
+          "longitude": 1.53414,
+          "featureCode": "PPLA",
+          "population": 15853,
+          "sourceModifiedAt": "2026-04-13",
+          "capital": false
+        }
+      ]
+    },
+    "ME": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Podgorica",
+      "cities": [
+        {
+          "geonamesId": 3193044,
+          "name": "Podgorica",
+          "latitude": 42.44124,
+          "longitude": 19.26309,
+          "featureCode": "PPLC",
+          "population": 236852,
+          "sourceModifiedAt": "2025-06-12",
+          "capital": true
+        },
+        {
+          "geonamesId": 3194494,
+          "name": "Nikšić",
+          "latitude": 42.7731,
+          "longitude": 18.94446,
+          "featureCode": "PPLA",
+          "population": 58212,
+          "sourceModifiedAt": "2018-04-26",
+          "capital": false
+        }
+      ]
+    },
+    "GI": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Gibraltar",
+      "cities": [
+        {
+          "geonamesId": 2411585,
+          "name": "Gibraltar",
+          "latitude": 36.14474,
+          "longitude": -5.35257,
+          "featureCode": "PPLC",
+          "population": 26544,
+          "sourceModifiedAt": "2024-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 2411619,
+          "name": "Catalan Bay",
+          "latitude": 36.13961,
+          "longitude": -5.34163,
+          "featureCode": "PPL",
+          "population": 526,
+          "sourceModifiedAt": "2025-10-01",
+          "capital": false
+        }
+      ]
+    },
+    "HK": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Hong Kong",
+      "cities": [
+        {
+          "geonamesId": 1819729,
+          "name": "Hong Kong",
+          "latitude": 22.27832,
+          "longitude": 114.17469,
+          "featureCode": "PPLC",
+          "population": 7396076,
+          "sourceModifiedAt": "2025-08-25",
+          "capital": true
+        },
+        {
+          "geonamesId": 1818446,
+          "name": "Tuen Mun",
+          "latitude": 22.39175,
+          "longitude": 113.97157,
+          "featureCode": "PPLA",
+          "population": 507900,
+          "sourceModifiedAt": "2026-08-30",
+          "capital": false
+        }
+      ]
+    },
+    "VA": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Vatican City",
+      "note": "Vatican City is a city-state with no second city.",
+      "cities": [
+        {
+          "geonamesId": 6691831,
+          "name": "Vatican City",
+          "latitude": 41.90268,
+          "longitude": 12.45414,
+          "featureCode": "PPLC",
+          "population": 829,
+          "sourceModifiedAt": "2026-02-25",
+          "capital": true
+        }
+      ]
+    },
+    "GL": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Nuuk",
+      "cities": [
+        {
+          "geonamesId": 3421319,
+          "name": "Nuuk",
+          "latitude": 64.18347,
+          "longitude": -51.72157,
+          "featureCode": "PPLC",
+          "population": 14798,
+          "sourceModifiedAt": "2024-01-07",
+          "capital": true
+        }
+      ]
+    },
+    "NC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Nouméa",
+      "cities": [
+        {
+          "geonamesId": 2139521,
+          "name": "Nouméa",
+          "latitude": -22.27407,
+          "longitude": 166.44884,
+          "featureCode": "PPLC",
+          "population": 93060,
+          "sourceModifiedAt": "2017-07-27",
+          "capital": true
+        },
+        {
+          "geonamesId": 2140066,
+          "name": "Mont-Dore",
+          "latitude": -22.26257,
+          "longitude": 166.56621,
+          "featureCode": "PPL",
+          "population": 24680,
+          "sourceModifiedAt": "2017-01-10",
+          "capital": false
+        }
+      ]
+    },
+    "CW": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Willemstad",
+      "cities": [
+        {
+          "geonamesId": 3513090,
+          "name": "Willemstad",
+          "latitude": 12.12246,
+          "longitude": -68.88641,
+          "featureCode": "PPLC",
+          "population": 125000,
+          "sourceModifiedAt": "2024-01-10",
+          "capital": true
+        },
+        {
+          "geonamesId": 6692389,
+          "name": "St. Michiel",
+          "latitude": 12.14335,
+          "longitude": -68.99487,
+          "featureCode": "PPL",
+          "population": 5732,
+          "sourceModifiedAt": "2025-05-06",
+          "capital": false
+        }
+      ]
+    },
+    "AW": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Oranjestad",
+      "cities": [
+        {
+          "geonamesId": 3577154,
+          "name": "Oranjestad",
+          "latitude": 12.52398,
+          "longitude": -70.02703,
+          "featureCode": "PPLC",
+          "population": 29998,
+          "sourceModifiedAt": "2024-01-10",
+          "capital": true
+        },
+        {
+          "geonamesId": 3577159,
+          "name": "Noord",
+          "latitude": 12.56596,
+          "longitude": -70.03198,
+          "featureCode": "PPL",
+          "population": 24193,
+          "sourceModifiedAt": "2026-06-24",
+          "capital": false
+        }
+      ]
+    },
+    "TC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Cockburn Town",
+      "cities": [
+        {
+          "geonamesId": 3576994,
+          "name": "Cockburn Town",
+          "latitude": 21.46122,
+          "longitude": -71.14188,
+          "featureCode": "PPLC",
+          "population": 3720,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 11703857,
+          "name": "Providenciales",
+          "latitude": 21.78254,
+          "longitude": -72.25206,
+          "featureCode": "PPL",
+          "population": 23769,
+          "sourceModifiedAt": "2025-05-25",
+          "capital": false
+        }
+      ]
+    },
+    "PM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Saint-Pierre",
+      "cities": [
+        {
+          "geonamesId": 3424934,
+          "name": "Saint-Pierre",
+          "latitude": 46.77914,
+          "longitude": -56.1773,
+          "featureCode": "PPLC",
+          "population": 6200,
+          "sourceModifiedAt": "2025-01-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3424941,
+          "name": "Miquelon",
+          "latitude": 47.0975,
+          "longitude": -56.38139,
+          "featureCode": "PPLA",
+          "population": 1141,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "PN": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Adamstown",
+      "note": "Adamstown is the only inhabited settlement in the Pitcairn Islands.",
+      "cities": [
+        {
+          "geonamesId": 4030723,
+          "name": "Adamstown",
+          "latitude": -25.06597,
+          "longitude": -130.10147,
+          "featureCode": "PPLC",
+          "population": 46,
+          "sourceModifiedAt": "2021-08-27",
+          "capital": true
+        }
+      ]
+    },
+    "PF": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Papeete",
+      "cities": [
+        {
+          "geonamesId": 4033936,
+          "name": "Papeete",
+          "latitude": -17.5347,
+          "longitude": -149.56843,
+          "featureCode": "PPLC",
+          "population": 26357,
+          "sourceModifiedAt": "2024-06-04",
+          "capital": true
+        },
+        {
+          "geonamesId": 4034561,
+          "name": "Faaa",
+          "latitude": -17.55933,
+          "longitude": -149.60352,
+          "featureCode": "PPL",
+          "population": 29851,
+          "sourceModifiedAt": "2024-06-04",
+          "capital": false
+        }
+      ]
+    },
+    "TF": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": null,
+      "note": "Port-aux-Français is a research settlement; the territory has no permanent civilian population or major cities.",
+      "cities": [
+        {
+          "geonamesId": 1546102,
+          "name": "Port-aux-Français",
+          "latitude": -49.34916,
+          "longitude": 70.21937,
+          "featureCode": "PPLC",
+          "population": 45,
+          "sourceModifiedAt": "2018-08-17",
+          "capital": false
+        }
+      ]
+    },
+    "SC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Victoria",
+      "cities": [
+        {
+          "geonamesId": 241131,
+          "name": "Victoria",
+          "latitude": -4.62001,
+          "longitude": 55.45501,
+          "featureCode": "PPLC",
+          "population": 22881,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 241395,
+          "name": "Cascade",
+          "latitude": -4.66915,
+          "longitude": 55.49952,
+          "featureCode": "PPLA",
+          "population": 7263,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "KI": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Tarawa",
+      "cities": [
+        {
+          "geonamesId": 2110257,
+          "name": "Tarawa",
+          "latitude": 1.3278,
+          "longitude": 172.97696,
+          "featureCode": "PPLC",
+          "population": 40311,
+          "sourceModifiedAt": "2025-05-08",
+          "capital": true
+        },
+        {
+          "geonamesId": 2110248,
+          "name": "Betio Village",
+          "latitude": 1.35797,
+          "longitude": 172.92105,
+          "featureCode": "PPL",
+          "population": 12509,
+          "sourceModifiedAt": "2026-01-23",
+          "capital": false
+        }
+      ]
+    },
+    "MH": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Majuro",
+      "cities": [
+        {
+          "geonamesId": 2113779,
+          "name": "Majuro",
+          "latitude": 7.08971,
+          "longitude": 171.38027,
+          "featureCode": "PPLC",
+          "population": 25400,
+          "sourceModifiedAt": "2025-05-08",
+          "capital": true
+        },
+        {
+          "geonamesId": 7304467,
+          "name": "Ebaye",
+          "latitude": 8.77479,
+          "longitude": 167.73919,
+          "featureCode": "PPLA",
+          "population": 15000,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "GD": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Saint George's",
+      "cities": [
+        {
+          "geonamesId": 3579925,
+          "name": "Saint George's",
+          "latitude": 12.05288,
+          "longitude": -61.75226,
+          "featureCode": "PPLC",
+          "population": 7500,
+          "sourceModifiedAt": "2021-02-20",
+          "capital": true
+        },
+        {
+          "geonamesId": 3580279,
+          "name": "Gouyave",
+          "latitude": 12.16462,
+          "longitude": -61.72965,
+          "featureCode": "PPLA",
+          "population": 3378,
+          "sourceModifiedAt": "2012-02-19",
+          "capital": false
+        }
+      ]
+    },
+    "VC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Kingstown",
+      "cities": [
+        {
+          "geonamesId": 3577887,
+          "name": "Kingstown",
+          "latitude": 13.15527,
+          "longitude": -61.22742,
+          "featureCode": "PPLC",
+          "population": 24518,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3748746,
+          "name": "Calliaqua",
+          "latitude": 13.12867,
+          "longitude": -61.19178,
+          "featureCode": "PPL",
+          "population": 24205,
+          "sourceModifiedAt": "2024-11-01",
+          "capital": false
+        }
+      ]
+    },
+    "BB": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Bridgetown",
+      "cities": [
+        {
+          "geonamesId": 3374036,
+          "name": "Bridgetown",
+          "latitude": 13.10732,
+          "longitude": -59.62021,
+          "featureCode": "PPLC",
+          "population": 98511,
+          "sourceModifiedAt": "2021-08-08",
+          "capital": true
+        },
+        {
+          "geonamesId": 3373505,
+          "name": "Speightstown",
+          "latitude": 13.25072,
+          "longitude": -59.64396,
+          "featureCode": "PPLA",
+          "population": 3634,
+          "sourceModifiedAt": "2026-04-13",
+          "capital": false
+        }
+      ]
+    },
+    "LC": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Castries",
+      "cities": [
+        {
+          "geonamesId": 3576812,
+          "name": "Castries",
+          "latitude": 13.9957,
+          "longitude": -61.00614,
+          "featureCode": "PPLC",
+          "population": 20000,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3576686,
+          "name": "Gros Islet",
+          "latitude": 14.06667,
+          "longitude": -60.95,
+          "featureCode": "PPLA",
+          "population": 25210,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "DM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Roseau",
+      "cities": [
+        {
+          "geonamesId": 3575635,
+          "name": "Roseau",
+          "latitude": 15.30174,
+          "longitude": -61.38808,
+          "featureCode": "PPLC",
+          "population": 16571,
+          "sourceModifiedAt": "2023-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3575654,
+          "name": "Portsmouth",
+          "latitude": 15.58288,
+          "longitude": -61.45592,
+          "featureCode": "PPLA",
+          "population": 3633,
+          "sourceModifiedAt": "2026-04-13",
+          "capital": false
+        }
+      ]
+    },
+    "UM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": null,
+      "note": "These islands have no civilian capital or permanent towns.",
+      "cities": []
+    },
+    "MS": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Brades",
+      "cities": [
+        {
+          "geonamesId": 7266440,
+          "name": "Brades",
+          "latitude": 16.79183,
+          "longitude": -62.21058,
+          "featureCode": "PPLG",
+          "population": 1000,
+          "sourceModifiedAt": "2024-11-13",
+          "capital": true
+        },
+        {
+          "geonamesId": 13631331,
+          "name": "Lookout",
+          "latitude": 16.79378,
+          "longitude": -62.18364,
+          "featureCode": "PPL",
+          "population": 600,
+          "sourceModifiedAt": "2026-04-21",
+          "capital": false
+        }
+      ]
+    },
+    "AG": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Saint John’s",
+      "cities": [
+        {
+          "geonamesId": 3576022,
+          "name": "Saint John’s",
+          "latitude": 17.12096,
+          "longitude": -61.84329,
+          "featureCode": "PPLC",
+          "population": 51737,
+          "sourceModifiedAt": "2026-02-02",
+          "capital": true
+        },
+        {
+          "geonamesId": 3576144,
+          "name": "Liberta",
+          "latitude": 17.04141,
+          "longitude": -61.79052,
+          "featureCode": "PPL",
+          "population": 2560,
+          "sourceModifiedAt": "2026-03-03",
+          "capital": false
+        }
+      ]
+    },
+    "KN": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Basseterre",
+      "cities": [
+        {
+          "geonamesId": 3575551,
+          "name": "Basseterre",
+          "latitude": 17.2955,
+          "longitude": -62.72499,
+          "featureCode": "PPLC",
+          "population": 12920,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3575156,
+          "name": "Sandy Point Town",
+          "latitude": 17.35908,
+          "longitude": -62.84858,
+          "featureCode": "PPLA",
+          "population": 3140,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "VI": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Charlotte Amalie",
+      "cities": [
+        {
+          "geonamesId": 4795467,
+          "name": "Charlotte Amalie",
+          "latitude": 18.3419,
+          "longitude": -64.9307,
+          "featureCode": "PPLC",
+          "population": 20000,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 4795479,
+          "name": "Christiansted",
+          "latitude": 17.74681,
+          "longitude": -64.70557,
+          "featureCode": "PPL",
+          "population": 1866,
+          "sourceModifiedAt": "2022-10-12",
+          "capital": false
+        }
+      ]
+    },
+    "BL": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Gustavia",
+      "cities": [
+        {
+          "geonamesId": 3579132,
+          "name": "Gustavia",
+          "latitude": 17.89618,
+          "longitude": -62.84978,
+          "featureCode": "PPLC",
+          "population": 5988,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3578433,
+          "name": "Saint-Jean",
+          "latitude": 17.89871,
+          "longitude": -62.83699,
+          "featureCode": "PPL",
+          "population": 0,
+          "sourceModifiedAt": "2018-12-03",
+          "capital": false
+        }
+      ]
+    },
+    "PR": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "San Juan",
+      "cities": [
+        {
+          "geonamesId": 4568127,
+          "name": "San Juan",
+          "latitude": 18.46633,
+          "longitude": -66.10572,
+          "featureCode": "PPLC",
+          "population": 418140,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        }
+      ]
+    },
+    "AI": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "The Valley",
+      "cities": [
+        {
+          "geonamesId": 3573374,
+          "name": "The Valley",
+          "latitude": 18.21704,
+          "longitude": -63.05783,
+          "featureCode": "PPLC",
+          "population": 2035,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3573496,
+          "name": "Blowing Point Village",
+          "latitude": 18.17648,
+          "longitude": -63.09375,
+          "featureCode": "PPLA",
+          "population": 942,
+          "sourceModifiedAt": "2026-04-13",
+          "capital": false
+        }
+      ]
+    },
+    "VG": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Road Town",
+      "cities": [
+        {
+          "geonamesId": 3577430,
+          "name": "Road Town",
+          "latitude": 18.42693,
+          "longitude": -64.62079,
+          "featureCode": "PPLC",
+          "population": 8449,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3577369,
+          "name": "Spanish Town",
+          "latitude": 18.4481,
+          "longitude": -64.43474,
+          "featureCode": "PPL",
+          "population": 3800,
+          "sourceModifiedAt": "2026-04-12",
+          "capital": false
+        }
+      ]
+    },
+    "KY": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "George Town",
+      "cities": [
+        {
+          "geonamesId": 3580661,
+          "name": "George Town",
+          "latitude": 19.2866,
+          "longitude": -81.37436,
+          "featureCode": "PPLC",
+          "population": 29370,
+          "sourceModifiedAt": "2021-08-01",
+          "capital": true
+        },
+        {
+          "geonamesId": 3580477,
+          "name": "West Bay",
+          "latitude": 19.38197,
+          "longitude": -81.39281,
+          "featureCode": "PPLA",
+          "population": 15335,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "BM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Hamilton",
+      "cities": [
+        {
+          "geonamesId": 3573197,
+          "name": "Hamilton",
+          "latitude": 32.2949,
+          "longitude": -64.78303,
+          "featureCode": "PPLC",
+          "population": 902,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3573061,
+          "name": "Saint George",
+          "latitude": 32.38167,
+          "longitude": -64.67806,
+          "featureCode": "PPL",
+          "population": 1896,
+          "sourceModifiedAt": "2012-01-18",
+          "capital": false
+        }
+      ]
+    },
+    "HM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": null,
+      "note": "There are no permanent residents, capital, or cities on these islands.",
+      "cities": []
+    },
+    "SH": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Jamestown",
+      "cities": [
+        {
+          "geonamesId": 3370903,
+          "name": "Jamestown",
+          "latitude": -15.92488,
+          "longitude": -5.71816,
+          "featureCode": "PPLC",
+          "population": 637,
+          "sourceModifiedAt": "2024-03-04",
+          "capital": true
+        },
+        {
+          "geonamesId": 2411397,
+          "name": "Georgetown",
+          "latitude": -7.92861,
+          "longitude": -14.41194,
+          "featureCode": "PPLA",
+          "population": 5012,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "KM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Moroni",
+      "cities": [
+        {
+          "geonamesId": 921772,
+          "name": "Moroni",
+          "latitude": -11.70216,
+          "longitude": 43.25506,
+          "featureCode": "PPLC",
+          "population": 74749,
+          "sourceModifiedAt": "2023-11-29",
+          "capital": true
+        },
+        {
+          "geonamesId": 921753,
+          "name": "Moutsamoudou",
+          "latitude": -12.16672,
+          "longitude": 44.39944,
+          "featureCode": "PPLA",
+          "population": 26313,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "MT": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Valletta",
+      "cities": [
+        {
+          "geonamesId": 2562305,
+          "name": "Valletta",
+          "latitude": 35.89968,
+          "longitude": 14.5148,
+          "featureCode": "PPLC",
+          "population": 6794,
+          "sourceModifiedAt": "2019-10-29",
+          "capital": true
+        },
+        {
+          "geonamesId": 2562541,
+          "name": "San Pawl il-Baħar",
+          "latitude": 35.95064,
+          "longitude": 14.41561,
+          "featureCode": "PPLA",
+          "population": 32042,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "JE": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Saint Helier",
+      "cities": [
+        {
+          "geonamesId": 3042091,
+          "name": "Saint Helier",
+          "latitude": 49.18804,
+          "longitude": -2.10491,
+          "featureCode": "PPLC",
+          "population": 28000,
+          "sourceModifiedAt": "2021-08-01",
+          "capital": true
+        },
+        {
+          "geonamesId": 6950957,
+          "name": "St Lawrence",
+          "latitude": 49.21583,
+          "longitude": -2.14139,
+          "featureCode": "PPL",
+          "population": 5561,
+          "sourceModifiedAt": "2026-05-07",
+          "capital": false
+        }
+      ]
+    },
+    "GG": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Saint Peter Port",
+      "cities": [
+        {
+          "geonamesId": 3042287,
+          "name": "Saint Peter Port",
+          "latitude": 49.45981,
+          "longitude": -2.53527,
+          "featureCode": "PPLC",
+          "population": 16488,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 3042286,
+          "name": "Saint Sampson",
+          "latitude": 49.48389,
+          "longitude": -2.52333,
+          "featureCode": "PPLA",
+          "population": 8966,
+          "sourceModifiedAt": "2022-08-16",
+          "capital": false
+        }
+      ]
+    },
+    "IM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Douglas",
+      "cities": [
+        {
+          "geonamesId": 3042237,
+          "name": "Douglas",
+          "latitude": 54.15,
+          "longitude": -4.48333,
+          "featureCode": "PPLC",
+          "population": 26218,
+          "sourceModifiedAt": "2021-08-01",
+          "capital": true
+        },
+        {
+          "geonamesId": 3042192,
+          "name": "Ramsey",
+          "latitude": 54.32273,
+          "longitude": -4.38526,
+          "featureCode": "PPLA",
+          "population": 7845,
+          "sourceModifiedAt": "2022-08-15",
+          "capital": false
+        }
+      ]
+    },
+    "AX": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Mariehamn",
+      "cities": [
+        {
+          "geonamesId": 3041732,
+          "name": "Mariehamn",
+          "latitude": 60.09726,
+          "longitude": 19.93481,
+          "featureCode": "PPLC",
+          "population": 10682,
+          "sourceModifiedAt": "2024-01-07",
+          "capital": true
+        },
+        {
+          "geonamesId": 659823,
+          "name": "Godby",
+          "latitude": 60.22995,
+          "longitude": 19.9881,
+          "featureCode": "PPL",
+          "population": 1369,
+          "sourceModifiedAt": "2025-10-13",
+          "capital": false
+        }
+      ]
+    },
+    "FO": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Tórshavn",
+      "cities": [
+        {
+          "geonamesId": 2611396,
+          "name": "Tórshavn",
+          "latitude": 62.00973,
+          "longitude": -6.77164,
+          "featureCode": "PPLC",
+          "population": 13200,
+          "sourceModifiedAt": "2024-01-07",
+          "capital": true
+        }
+      ]
+    },
+    "IO": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": null,
+      "note": "This territory has military facilities rather than a civilian capital or major cities.",
+      "cities": []
+    },
+    "SG": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Singapore",
+      "note": "Singapore is a city-state; its planning areas are not separate cities.",
+      "cities": [
+        {
+          "geonamesId": 1880252,
+          "name": "Singapore",
+          "latitude": 1.28967,
+          "longitude": 103.85007,
+          "featureCode": "PPLC",
+          "population": 5638700,
+          "sourceModifiedAt": "2025-07-23",
+          "capital": true
+        }
+      ]
+    },
+    "NF": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Kingston",
+      "cities": [
+        {
+          "geonamesId": 2161314,
+          "name": "Kingston",
+          "latitude": -29.05459,
+          "longitude": 167.96628,
+          "featureCode": "PPLC",
+          "population": 880,
+          "sourceModifiedAt": "2014-08-18",
+          "capital": true
+        },
+        {
+          "geonamesId": 9883894,
+          "name": "Burnt Pine",
+          "latitude": -29.03216,
+          "longitude": 167.94641,
+          "featureCode": "PPL",
+          "population": 180,
+          "sourceModifiedAt": "2026-05-07",
+          "capital": false
+        }
+      ]
+    },
+    "CK": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Avarua",
+      "cities": [
+        {
+          "geonamesId": 4035715,
+          "name": "Avarua",
+          "latitude": -21.2075,
+          "longitude": -159.77546,
+          "featureCode": "PPLC",
+          "population": 13373,
+          "sourceModifiedAt": "2023-11-08",
+          "capital": true
+        },
+        {
+          "geonamesId": 4036498,
+          "name": "Matavera",
+          "latitude": -21.22444,
+          "longitude": -159.73333,
+          "featureCode": "PPL",
+          "population": 1018,
+          "sourceModifiedAt": "2026-05-07",
+          "capital": false
+        }
+      ]
+    },
+    "WF": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Mata-Utu",
+      "cities": [
+        {
+          "geonamesId": 4034821,
+          "name": "Mata-Utu",
+          "latitude": -13.28163,
+          "longitude": -176.17453,
+          "featureCode": "PPLC",
+          "population": 1200,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 4034886,
+          "name": "Alele",
+          "latitude": -13.24667,
+          "longitude": -176.18341,
+          "featureCode": "PPL",
+          "population": 629,
+          "sourceModifiedAt": "2025-10-02",
+          "capital": false
+        }
+      ]
+    },
+    "WS": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Apia",
+      "cities": [
+        {
+          "geonamesId": 4035413,
+          "name": "Apia",
+          "latitude": -13.83333,
+          "longitude": -171.76666,
+          "featureCode": "PPLC",
+          "population": 40407,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 4035153,
+          "name": "Palauli",
+          "latitude": -13.75859,
+          "longitude": -172.29858,
+          "featureCode": "PPL",
+          "population": 9300,
+          "sourceModifiedAt": "2026-06-22",
+          "capital": false
+        }
+      ]
+    },
+    "TV": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Funafuti",
+      "cities": [
+        {
+          "geonamesId": 2110394,
+          "name": "Funafuti",
+          "latitude": -8.52425,
+          "longitude": 179.19417,
+          "featureCode": "PPLC",
+          "population": 6320,
+          "sourceModifiedAt": "2025-08-02",
+          "capital": true
+        },
+        {
+          "geonamesId": 7602373,
+          "name": "Savave Village",
+          "latitude": -8.02731,
+          "longitude": 178.31351,
+          "featureCode": "PPLA",
+          "population": 586,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "MV": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Male",
+      "cities": [
+        {
+          "geonamesId": 1282027,
+          "name": "Male",
+          "latitude": 4.17521,
+          "longitude": 73.50916,
+          "featureCode": "PPLC",
+          "population": 103693,
+          "sourceModifiedAt": "2025-08-06",
+          "capital": true
+        },
+        {
+          "geonamesId": 1337611,
+          "name": "Fuvahmulah",
+          "latitude": -0.29878,
+          "longitude": 73.42403,
+          "featureCode": "PPLA",
+          "population": 11140,
+          "sourceModifiedAt": "2026-04-14",
+          "capital": false
+        }
+      ]
+    },
+    "NR": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Yaren",
+      "note": "Nauru has no official capital. Yaren is the seat of government; other pins identify populated settlements.",
+      "cities": [
+        {
+          "geonamesId": 7626461,
+          "name": "Yaren",
+          "latitude": -0.55085,
+          "longitude": 166.9252,
+          "featureCode": "PPLC",
+          "population": 1100,
+          "sourceModifiedAt": "2016-10-03",
+          "capital": true
+        },
+        {
+          "geonamesId": 7626485,
+          "name": "Arijejen",
+          "latitude": -0.52545,
+          "longitude": 166.91247,
+          "featureCode": "PPL",
+          "population": 2381,
+          "sourceModifiedAt": "2012-05-30",
+          "capital": false
+        }
+      ]
+    },
+    "FM": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Palikir",
+      "cities": [
+        {
+          "geonamesId": 2081986,
+          "name": "Palikir",
+          "latitude": 6.92477,
+          "longitude": 158.16109,
+          "featureCode": "PPLC",
+          "population": 6942,
+          "sourceModifiedAt": "2025-12-03",
+          "capital": true
+        },
+        {
+          "geonamesId": 2081114,
+          "name": "Weno",
+          "latitude": 7.44648,
+          "longitude": 151.84135,
+          "featureCode": "PPLA",
+          "population": 13856,
+          "sourceModifiedAt": "2020-11-01",
+          "capital": false
+        }
+      ]
+    },
+    "GS": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": null,
+      "note": "Grytviken is a research-era settlement, not a major city; the territory has no permanent civilian population.",
+      "cities": [
+        {
+          "geonamesId": 3426466,
+          "name": "Grytviken",
+          "latitude": -54.28111,
+          "longitude": -36.5092,
+          "featureCode": "PPLC",
+          "population": 2,
+          "sourceModifiedAt": "2018-07-15",
+          "capital": false
+        }
+      ]
+    },
+    "FK": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Stanley",
+      "cities": [
+        {
+          "geonamesId": 3426691,
+          "name": "Stanley",
+          "latitude": -51.69382,
+          "longitude": -57.85701,
+          "featureCode": "PPLC",
+          "population": 2213,
+          "sourceModifiedAt": "2023-10-26",
+          "capital": true
+        }
+      ]
+    },
+    "NU": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Alofi",
+      "cities": [
+        {
+          "geonamesId": 4036284,
+          "name": "Alofi",
+          "latitude": -19.05294,
+          "longitude": -169.91957,
+          "featureCode": "PPLC",
+          "population": 624,
+          "sourceModifiedAt": "2026-02-14",
+          "capital": true
+        },
+        {
+          "geonamesId": 4036268,
+          "name": "Hakupu",
+          "latitude": -19.12753,
+          "longitude": -169.84623,
+          "featureCode": "PPL",
+          "population": 180,
+          "sourceModifiedAt": "2026-06-24",
+          "capital": false
+        }
+      ]
+    },
+    "AS": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Pago Pago",
+      "cities": [
+        {
+          "geonamesId": 5881576,
+          "name": "Pago Pago",
+          "latitude": -14.27806,
+          "longitude": -170.7025,
+          "featureCode": "PPLC",
+          "population": 11500,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 5881192,
+          "name": "Tāfuna",
+          "latitude": -14.33583,
+          "longitude": -170.72,
+          "featureCode": "PPL",
+          "population": 7988,
+          "sourceModifiedAt": "2022-10-23",
+          "capital": false
+        }
+      ]
+    },
+    "PW": {
+      "replaceCities": false,
+      "replaceCapital": true,
+      "capitalName": "Ngerulmud",
+      "cities": [
+        {
+          "geonamesId": 8063361,
+          "name": "Ngerulmud",
+          "latitude": 7.50077,
+          "longitude": 134.6238,
+          "featureCode": "PPLC",
+          "population": 0,
+          "sourceModifiedAt": "2026-05-01",
+          "capital": true
+        }
+      ]
+    },
+    "GU": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Hagåtña",
+      "cities": [
+        {
+          "geonamesId": 4044012,
+          "name": "Hagåtña",
+          "latitude": 13.47567,
+          "longitude": 144.74886,
+          "featureCode": "PPLC",
+          "population": 1051,
+          "sourceModifiedAt": "2011-10-19",
+          "capital": true
+        },
+        {
+          "geonamesId": 4043909,
+          "name": "Dededo Village",
+          "latitude": 13.51777,
+          "longitude": 144.8391,
+          "featureCode": "PPLA",
+          "population": 44943,
+          "sourceModifiedAt": "2013-07-07",
+          "capital": false
+        }
+      ]
+    },
+    "MP": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Capitol Hill Village",
+      "cities": [
+        {
+          "geonamesId": 7828768,
+          "name": "Capitol Hill Village",
+          "latitude": 15.20825,
+          "longitude": 145.75313,
+          "featureCode": "PPL",
+          "population": 979,
+          "sourceModifiedAt": "2025-07-14",
+          "capital": true
+        },
+        {
+          "geonamesId": 7828758,
+          "name": "Saipan",
+          "latitude": 15.21233,
+          "longitude": 145.7545,
+          "featureCode": "PPLC",
+          "population": 48220,
+          "sourceModifiedAt": "2017-12-07",
+          "capital": false
+        }
+      ]
+    },
+    "BH": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Manama",
+      "cities": [
+        {
+          "geonamesId": 290340,
+          "name": "Manama",
+          "latitude": 26.22787,
+          "longitude": 50.58565,
+          "featureCode": "PPLC",
+          "population": 147074,
+          "sourceModifiedAt": "2019-09-05",
+          "capital": true
+        },
+        {
+          "geonamesId": 290332,
+          "name": "Al Muharraq",
+          "latitude": 26.25722,
+          "longitude": 50.61194,
+          "featureCode": "PPL",
+          "population": 176583,
+          "sourceModifiedAt": "2025-11-13",
+          "capital": false
+        }
+      ]
+    },
+    "MO": {
+      "replaceCities": true,
+      "replaceCapital": true,
+      "capitalName": "Macau",
+      "cities": [
+        {
+          "geonamesId": 1821274,
+          "name": "Macau",
+          "latitude": 22.20056,
+          "longitude": 113.54611,
+          "featureCode": "PPLC",
+          "population": 649335,
+          "sourceModifiedAt": "2024-08-27",
+          "capital": true
+        },
+        {
+          "geonamesId": 1821263,
+          "name": "Taipa",
+          "latitude": 22.15583,
+          "longitude": 113.55694,
+          "featureCode": "PPL",
+          "population": 112051,
+          "sourceModifiedAt": "2026-09-14",
+          "capital": false
+        }
+      ]
+    }
+  }
+}

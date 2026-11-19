@@ -1,0 +1,12 @@
+{
+  "source": "flag-icons",
+  "version": "7.3.2",
+  "license": "MIT",
+  "sourceSha256": "7dadb45f860417a6f4e81cccdda1d20b7a6e7c2e39210b9723c37e944f1b564d",
+  "outputSha256": "d294140bae4c9cbc0e7de289590c09a817d39f152bce86454108a2098723b3d8",
+  "countries": 257,
+  "width": 512,
+  "height": 384,
+  "bytes": 1944709,
+  "description": "Independent optimized WebP flags packed as base64. Only active/fading flags are decoded in the browser."
+}

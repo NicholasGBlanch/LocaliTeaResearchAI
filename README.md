@@ -1,13 +1,42 @@
 # LocaliTea
 
-LocaliTea helps travellers prepare for Mongolia, Switzerland and Brazil. A
-signed-in user picks a city, travel dates, planned activities and optional
-preferences, and gets a saved guide with café recommendations, a packing list
-and local customs and etiquette, all built from data collected from online
-sources, with each source linked and dated.
+This complete project includes the world map and detailed settlement maps for
+Argentina, Belgium, Brazil, Mongolia, South Africa and Switzerland, together
+with the AI Travel Assistant and the existing LocaliTea website. The maps and
+chatbot updates are already merged; no separate patch needs to be installed.
+The Explore link opens the world map, and both country-click entry points open
+the detailed atlases, including their population and transport controls.
 
-No AI is involved: collection, processing and recommendations are ordinary,
-rule-based code (see [Recommendations](#recommendations)).
+The original saved-trip recommendations for Mongolia, Switzerland and Brazil
+use rule-based code (see [Recommendations](#recommendations)). The separate
+AI Travel Assistant uses OpenRouter. Adding countries to the map does not add
+new destinations to the database-backed trip planner.
+
+### Run your updated copy on Windows
+
+1. Stop the existing server with Ctrl+C. Extract this ZIP directly into the
+   existing `LocaliTea-ryan-incolor` folder containing `package.json`, allowing
+   files and folders to merge. `package.json` is at the root of this ZIP.
+2. Keep your existing `.env.local` in that same folder. If you extract into a
+   separate folder, copy `.env.local` from your working project into it.
+3. Open PowerShell and run:
+
+   ```powershell
+   cd "C:\Users\nicho\Downloads\LocaliTea-updated\LocaliTea-ryan-incolor"
+   npm run dev
+   ```
+
+4. Open http://localhost:3000. Click a country on the world map or use its
+   search box. Use **AI Travel Assistant** in the navigation for the chatbot.
+
+The dependencies have not changed. For a fresh extraction without an existing
+`node_modules` folder, run `npm ci` before `npm run dev`.
+
+Maps work without a database or an API key. The assistant uses your existing
+`OPENROUTER_API_KEY`; accounts and trip features still use `DATABASE_URL` and
+the original database migrations. No personal environment file is included.
+See [map coverage and controls](COUNTRY-MAPS-UPDATE.md) and
+[assistant configuration](CHATBOT-SETUP.md).
 
 ## Contents
 
@@ -46,14 +75,16 @@ Put these in `.env.local` (git-ignored; never commit it):
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | yes | PostgreSQL connection string, e.g. `postgresql://postgres:<password>@localhost:5432/localitea` |
+| `DATABASE_URL` | for accounts and trip features | PostgreSQL connection string, e.g. `postgresql://postgres:<password>@localhost:5432/localitea` |
+| `OPENROUTER_API_KEY` | for the AI assistant | Your existing OpenRouter key; keep it server-side in `.env.local`. |
+| `OPENROUTER_MODEL` | no | Assistant model identifier; defaults to `openai/gpt-4o-mini`. |
 | `SCRAPER_CONTACT` | recommended | A URL or email that identifies who runs the collector. It goes in the `User-Agent` header, as Wikimedia's policy asks. Defaults to the GitHub repository URL. |
 | `OVERPASS_ENDPOINTS` | no | Comma-separated Overpass API URLs to try in order. Defaults to overpass-api.de, overpass.kumi.systems and overpass.private.coffee. |
 | `TEST_DATABASE_URL` | no | Database for the integration tests. Defaults to `DATABASE_URL` with `_test` added to the database name. |
 | `E2E_DATABASE_URL` | no | Database for the end-to-end run. Defaults to `DATABASE_URL` with `_e2e_test` added. |
 
-None of the sources needs an API key. There are no secrets in the source
-code, and the browser never receives database or source credentials.
+The original collection sources need no API key. The AI assistant requires the
+OpenRouter key above. The browser never receives database or API credentials.
 
 ## Database and migrations
 

@@ -1,0 +1,29 @@
+LOCALITEA: MAP TO TRIP RESEARCH BUTTON FIX
+
+Apply the small patch to the project you already run:
+
+1. Download LocaliTea-map-button-fix.zip to your Downloads folder.
+2. Open your existing LocaliTeaNGB folder in VS Code.
+3. In its PowerShell terminal, stop the server with Ctrl+C.
+4. Confirm this terminal is in the folder containing your package.json.
+5. Run:
+
+Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\LocaliTea-map-button-fix.zip" -DestinationPath . -Force
+npm run dev
+
+6. Reload the browser with Ctrl+F5.
+7. Open World Map, choose Switzerland, and click a town. The green
+   Plan a trip here button appears below the town name. It opens Travel
+   Research with that town already in Destination city or town.
+
+The ZIP contains the changed source files at their existing project paths.
+No extra LocaliTeaNGB folder is nested inside the patch. It contains no API
+key or environment file and needs no new dependencies.
+
+The action is maintained by the shared town-panel integration and works with
+all six supported maps. Non-Swiss destinations display the current planning
+scope notice. Selecting a town never starts an AI request by itself.
+
+Verification: 124 unit tests, TypeScript, changed TypeScript lint, production
+compilation, and actual town-panel DOM checks for all six renderers pass.
+Interactive browser verification was unavailable in the execution environment.

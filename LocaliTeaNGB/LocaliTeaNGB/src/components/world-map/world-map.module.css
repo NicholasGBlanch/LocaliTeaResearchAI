@@ -1,0 +1,106 @@
+.homepage {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 68px);
+  min-height: 480px;
+  color: #0a0a0a;
+  background: var(--map-ocean);
+}
+.hero { flex: none; text-align: center; padding: 4px 24px 0; }
+.hero h1 {
+  margin: 0 0 10px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(32px, 2.8vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.searchArea { position: relative; width: min(100%, 480px); margin: 0 auto; }
+.search { display: flex; height: 44px; align-items: center; border: 1px solid #222; border-radius: 9px; overflow: hidden; background: #fff; }
+.search:focus-within { outline: 2px solid #444; outline-offset: 3px; }
+.search > svg { flex: none; width: 20px; height: 20px; margin-left: 14px; }
+.search input[type="search"] {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0 11px;
+  font-size: 14px;
+  outline: none;
+  background: transparent;
+  color: #111;
+}
+.search input::placeholder { color: #676767; }
+.search button { align-self: stretch; flex: none; width: 88px; border: 0; border-radius: 7px; color: #fff; background: #242424; font-size: 15px; transition: background 200ms ease; }
+.search button:hover { background: #000; }
+.search button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.searchFeedback { min-height: 0; margin: 0; font-size: 13px; line-height: 1.4; color: #444; }
+.searchFeedback:not(:empty) { padding-top: 10px; }
+.mapContainer { position: relative; flex: 1; min-height: 0; width: calc(100% - 24px); margin: 0 auto 8px; }
+.worldMap { display: block; height: 100%; width: 100%; overflow: visible; }
+.hoverLayer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; contain: layout style; }
+.country { cursor: pointer; outline: none; }
+.countryBase { stroke: #304638; stroke-opacity: .65; stroke-width: .65px; vector-effect: non-scaling-stroke; transition: fill 200ms ease, stroke-width 200ms ease; }
+.country[data-selected="true"] .countryBase { fill: #c8c8c8; }
+.countryHitArea { fill: none; stroke: transparent; stroke-width: 7px; vector-effect: non-scaling-stroke; }
+.tooltip {
+  position: fixed; top: 0; left: 0; z-index: 15; padding: 6px 10px;
+  border: 1px solid #c8c8c8; border-radius: 4px; color: #111; background: #fff;
+  box-shadow: 0 2px 8px #0000000d; pointer-events: none; font-size: 13px; white-space: nowrap;
+}
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.countryDialog {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  margin: 0; padding: 30px; border: 0; color: #111; background: transparent; overflow: auto;
+}
+.countryDialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.countryDialog::backdrop { background: #ffffffc7; backdrop-filter: blur(8px); }
+.countryTitle {
+  flex: none; max-width: calc(100% - 80px); margin: 0 0 10px;
+  font-family: "Times New Roman", Georgia, serif; font-size: clamp(32px, 4vw, 58px);
+  font-weight: 700; line-height: 1.15; text-align: center; letter-spacing: -1.5px;
+}
+.dismiss {
+  position: fixed; right: 28px; top: 23px; display: grid; place-items: center; width: 42px;
+  height: 42px; padding: 0; border: 1px solid #aaa; border-radius: 50%; color: #222; background: #fff;
+}
+.dismiss:hover { background: #eee; }
+.countryDrawing {
+  display: block; flex: 0 1 auto; width: min(1120px, 100%); min-height: 0;
+  max-height: calc(100svh - 190px); overflow: visible; animation: revealCountry 200ms ease-out both;
+}
+.detailOutline { fill: #fff; stroke: #111; stroke-width: 1.25px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.cityLabel { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.cityPin { fill: #c62929; stroke: #fff; stroke-width: 1px; }
+.cityLeader { stroke: #555; stroke-width: .7px; fill: none; }
+.insetFrame { fill: #fff; stroke: #aaa; stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.insetLabel { fill: #555; font: 11px Arial, Helvetica, sans-serif; text-anchor: middle; }
+.countryNote { flex: none; max-width: 640px; margin: 14px auto 0; text-align: center; color: #555; font-size: 12px; }
+.loading { width: min(1000px, 100%); height: min(580px, 60vh); display: grid; place-content: center; gap: 15px; text-align: center; }
+.retry { justify-self: center; background: #fff; border: 1px solid #222; padding: 8px 20px; border-radius: 5px; }
+@keyframes revealCountry { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 800px) {
+  .mapContainer { width: calc(100% - 20px); }
+}
+@media (max-width: 600px) {
+  .homepage { min-height: 420px; }
+  .hero { padding: 8px 18px 4px; }
+  .hero h1 { font-size: clamp(28px, 7.5vw, 34px); }
+  .search > svg { width: 20px; margin-left: 12px; }
+  .search input[type="search"] { font-size: 13px; padding: 0 9px; }
+  .search button { width: 76px; font-size: 15px; }
+  .countryDialog { padding: 65px 12px 25px; }
+  .countryTitle { max-width: 100%; font-size: 34px; }
+  .dismiss { top: 15px; right: 15px; }
+  .countryDrawing { width: 100%; }
+  .cityLabel { font-size: 21px; }
+  .countryNote { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .homepage { height: calc(100svh - 64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countryBase, .search button { transition: none; }
+  .countryDrawing { animation: none; }
+}

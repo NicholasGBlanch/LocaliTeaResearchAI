@@ -1,0 +1,22 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.AtlasCore=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const LANGUAGE_NAMES={mn:'Mongolian',kk:'Kazakh',kk_mn:'Kazakh & Mongolian',tyv:'Tuvan'};
+ const PASTELS={mn:'#f1dccf',kk_mn:'#d9e5f2',unknown:'#e8e9e7'};
+ function normalize(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');}
+ function canonical(v){return normalize(v).replace(/\s/g,'');}
+ function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch{return null;}}
+ function unpack(r,db,index){const m=db.municipalities[r[5]],p={id:r[0],name:r[1],lat:r[2],lon:r[3],canton:r[4],province:r[4],municipality:r[5],category:r[6],aliases:r[8]||'',gn:r[9]||[],osm:r[10]||[],q:r[11],osmType:r[12],nameMn:r[13]||'',index,language:m?.language||'unknown'};p.languageCodes=p.language==='kk_mn'?['kk','mn']:p.language==='mn'?['mn']:[];p.haystack=normalize([p.name,p.nameMn,p.aliases,m?.name,m?.nameMn,db.meta.cantons[p.canton]].join(' '));p.normalName=normalize(p.name);return p;}
+ function score(p,q){q=normalize(q);return p.normalName===q?0:p.normalName.startsWith(q)?1:p.normalName.includes(q)?2:3;}
+ function populationFact(p,db){return db.placeFacts?.[p.id]?.population||{value:null,date:null,scope:'place',label:'Place population',source:null,note:'A settlement-specific population was not established.'};}
+ function populationPasses(value,f){return value===null||value===undefined?!!f.showUnknown:value>(f.minPopulation??-Infinity)&&value<(f.maxPopulation??Infinity);}
+ function travelPasses(t,mode){if(!mode||mode==='off')return true;if(mode==='both')return !!(t?.air&&t?.rail);if(mode==='either')return !!(t?.air||t?.rail);return false;}
+ function transportFact(p,db,types={international:true,domestic:true}){const r=db.places[p.id];if(!r)return {rail:false,air:false,station:null,airport:null,railKm:null,airKm:null};const choices=[];if(types.international&&r[2]>=0)choices.push([r[2],r[3]]);if(types.domestic&&r[4]>=0)choices.push([r[4],r[5]]);choices.sort((a,b)=>a[1]-b[1]);const selected=choices[0];return {rail:r[1]!==null&&r[1]<=db.railThresholdKm,air:!!selected&&selected[1]<=db.airThresholdKm,station:db.stations[r[0]]||null,railKm:r[1],airport:selected?db.airports[selected[0]]:null,airKm:selected?selected[1]:null};}
+ function prepare(p,db,access){p.population=populationFact(p,db);p.transport=transportFact(p,access);return p;}
+ function matches(p,f){if(f.canton&&p.canton!==f.canton)return false;if(f.language&&(f.language==='unknown'?p.languageCodes.length:!p.languageCodes.includes(f.language)))return false;if(!populationPasses(p.population?.value,f)||!travelPasses(p.transport,f.travel))return false;return normalize(f.query).split(' ').filter(Boolean).every(q=>p.haystack.includes(q));}
+ function languageFact(p,db){const ctx=db.languageContext;const data=p.language==='kk_mn'?Object.values(ctx.provinceOverrides)[0]:ctx.default;return{value:LANGUAGE_NAMES[p.language]||null,note:data.note,source:data.sourceUrl,scope:data.scope};}
+ function facts(p,db){const m=db.municipalities[p.municipality];return{population:populationFact(p,db),language:languageFact(p,db),municipality:m,foundation:db.foundations[p.id]||null,localLanguageNotes:db.languageContext.localPresenceNotes.filter(n=>n.soumCode===m?.nsoCode)};}
+ function boundaryMunicipalities(ps){return new Set(ps.filter(p=>p.population?.scope==='administrative'&&p.population.value>50000).map(p=>p.municipality));}
+ function placeFeature(p){return{type:'Feature',id:'MN:'+p.id,geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{country:'MN',sourceRecordId:p.id,name:p.name,nameMn:p.nameMn,provinceId:p.province,municipalityId:p.municipality,population:p.population?.value??null,populationDate:p.population?.date??null,populationScope:p.population?.scope??'unknown',languageContext:p.language,railAccess:!!p.transport?.rail,airAccess:!!p.transport?.air}};}
+ function externalMapUrl(p){return`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=13/${p.lat}/${p.lon}`;}
+ return{LANGUAGE_NAMES,PASTELS,normalize,canonical,safeUrl,unpack,score,populationFact,populationPasses,travelPasses,transportFact,prepare,matches,languageFact,facts,boundaryMunicipalities,placeFeature,externalMapUrl};
+});
