@@ -76,18 +76,103 @@ async function fetchJson(url:URL,fetcher:typeof fetch,signal:AbortSignal,timeout
   return readJsonBounded(response);
 }
 async function resolveCity(name:string,countryCode:string|undefined,fetcher:typeof fetch,signal:AbortSignal):Promise<City> {
+  const normalize=(v:string)=>v.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
+
+  const parts=name.split(',').map(p=>p.trim()).filter(Boolean);
+  const namePart=parts[0]||name.trim();
+  const qualifiers=parts.slice(1);
+
+  const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
+  const matchesCountry=(qualifier:string,code:string,country:string)=>{
+    const q=normalize(qualifier);
+    return q===normalize(country)||
+      q===normalize(code)||
+      q===normalize(countryNames.of(code)||'')||
+      (code==='US'&&q==='usa')||
+      (code==='GB'&&q==='uk');
+  };
+
   const url=new URL('https://geocoding-api.open-meteo.com/v1/search');
-  url.search=new URLSearchParams({name,count:'5',language:'en',format:'json',...(countryCode?{countryCode}:{})}).toString();
-  const data=z.object({results:z.array(citySchema).optional()}).parse(await fetchJson(url,fetcher,signal));
-  const candidates=(data.results||[]).filter(c=>!countryCode||c.country_code===countryCode);
-  if(!candidates.length)throw new Error(countryCode?'No Swiss destination matched. Enter a city or town in Switzerland.':'Starting city not found. Include its country, for example: Paris, France.');
-  const normalize=(v:string)=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  const namePart=name.split(',')[0].trim();
-  const exact=candidates.filter(c=>normalize(c.name)===normalize(namePart));
-  if(exact.length>1)throw new Error(`Several places match ${namePart}. Add the region or country: ${exact.map(c=>`${c.name}, ${c.admin1||c.country}`).join('; ')}.`);
-  const p=exact[0]||candidates[0];
-  return {name:p.name,country:p.country,countryCode:p.country_code,latitude:p.latitude,longitude:p.longitude,timezone:p.timezone,region:p.admin1};
+
+  url.search=new URLSearchParams({
+    name:namePart,
+    count:'5',
+    language:'en',
+    format:'json',
+    ...(countryCode?{countryCode}:{})
+  }).toString();
+
+  const data=z.object({
+    results:z.array(citySchema).optional()
+  }).parse(await fetchJson(url,fetcher,signal));
+
+  let candidates=(data.results||[]).filter(c=>
+    (!countryCode||c.country_code===countryCode)&&
+    normalize(c.name)===normalize(namePart)
+  );
+
+  for(const qualifier of qualifiers){
+    if(/^\d{4}$/.test(qualifier)&&countryCode==='CH'){
+      const postalUrl=new URL(url);
+      postalUrl.searchParams.set('name',qualifier);
+
+      const postalData=z.object({
+        results:z.array(citySchema).optional()
+      }).parse(await fetchJson(postalUrl,fetcher,signal));
+
+      const postalMatches=(postalData.results||[]).filter(c=>
+        c.country_code==='CH'&&
+        normalize(c.name)===normalize(namePart)
+      );
+
+      const exactPostalMatches=candidates.filter(c=>
+        postalMatches.some(p=>distanceKm(c,p)<0.1)
+      );
+
+      candidates=exactPostalMatches.length
+        ?exactPostalMatches
+        :candidates.filter(c=>
+          postalMatches.some(p=>distanceKm(c,p)<5)
+        );
+    }else{
+      candidates=candidates.filter(c=>
+        matchesCountry(qualifier,c.country_code,c.country)||
+        normalize(c.admin1||'')===normalize(qualifier)||
+        normalize(c.admin1||'')===normalize('Canton of '+qualifier)
+      );
+    }
+  }
+
+  if(!candidates.length){
+    throw new Error(countryCode
+      ?'No Swiss destination matched. Enter a city or town in Switzerland.'
+      :'Starting city not found. Include its country, for example: Paris, France.');
+  }
+
+  const distinct=candidates.filter((candidate,index,all)=>
+    !all.slice(0,index).some(previous=>
+      previous.country_code===candidate.country_code&&
+      distanceKm(previous,candidate)<1
+    )
+  );
+
+  if(distinct.length>1){
+    throw new Error(`Several places match ${namePart}. Add the region or country: ${distinct.map(c=>`${c.name}, ${c.admin1||c.country}`).join('; ')}.`);
+  }
+
+  const p=distinct[0];
+
+  return {
+    name:p.name,
+    country:p.country,
+    countryCode:p.country_code,
+    latitude:p.latitude,
+    longitude:p.longitude,
+    timezone:p.timezone,
+    region:p.admin1
+  };
 }
+
 const swissAirports = [
   {code:'ZRH',name:'Zurich Airport',stop:'Zürich Flughafen',latitude:47.4581,longitude:8.5555},
   {code:'GVA',name:'Geneva Airport',stop:'Genève-Aéroport',latitude:46.2381,longitude:6.10895},
@@ -133,7 +218,7 @@ function sectionSegments(c:Connection,prefix:string,source:string,endLabel?:stri
     const mins=start&&end?(Date.parse(end)-Date.parse(start))/60000:NaN;
     const mode=section.journey?categoryMode(section.journey.category||''):'walk';
     return {id:`${prefix}-${i}`,mode,from,to,fromPoint:stopPoint(section.departure),toPoint:stopPoint(section.arrival),service:section.journey?.name|| (mode==='walk'?'Walk between stops':'Public transport'),durationMinutes:Number.isFinite(mins)&&mins>=0?Math.round(mins):null,status:'timetable',departure:start,arrival:end,source,
-      notes:[...(section.journey?.operator?[`Operator: ${section.journey.operator}`]:[]),'Timetable example for 12:00 Europe/Zurich; recheck against your chosen flight and actual departure time.'],links:[sbb]};
+      notes:[...(section.journey?.operator?[`Operator: ${section.journey.operator}`]:[]),'Timetable example for 12:00 Europe/Zurich; recheck against your actual travel date and departure time.'],links:[sbb]};
   });
 }
 function stopPoint(stop:z.infer<typeof stopSchema>):Point|undefined {
@@ -247,14 +332,14 @@ export async function planSwissJourney(raw:unknown,fetcher:typeof fetch=fetch,pa
   if(request.preference==='fewest_transfers'&&flight&&!useDirect)warnings.push('Transfer ranking covers verified ground connections; flight stop counts remain unknown.');
   const hasFlight=segments.some(s=>s.mode==='air');
   if(flight?.toCode==='BSL'&&hasFlight)warnings.push('Basel EuroAirport is physically in France. Its landing point is shown, but foreign ground-route sections are clipped off the Swiss map.');
-  if(hasFlight)warnings.push('Flight-search draft: select a flight before treating these legs as connected. Unknown layovers are excluded.');
-  warnings.push(`Ground timetables use ${request.date} at 12:00 Europe/Zurich as a reference. Recheck your actual flight arrival date and time.`);
+  if(hasFlight)warnings.push('UNCONFIRMED JOURNEY: select and verify a flight before treating these legs as connected. Swiss ground timetables must be recalculated for the actual arrival date and time. Unknown layovers are excluded.');
+  warnings.push(`Ground timetables use ${request.date} at 12:00 Europe/Zurich as a reference.${hasFlight?' Recheck your actual flight arrival date and time.':''}`);
   if(gaps.length)warnings.push('The enabled methods do not cover every leg. The selected itinerary contains no disabled transport methods.');
   // Defense in depth: never return a transport leg prohibited by the approved form.
   if(segments.some(s=>!modes[s.mode]))return {ok:false,code:'MODE_CONSTRAINT_VIOLATION',error:'A source returned a disabled method. No itinerary was accepted.'};
   const missing=gaps.length>0||segments.some(s=>s.durationMinutes===null),total=segments.reduce((sum,s)=>sum+(s.durationMinutes||0),0)+(hasFlight?210:0);
   const selectedMins=selected?elapsed(selected.connection):null,parts=selected?realSegments(selected.connection,'sum','').reduce((sum,s)=>sum+(s.durationMinutes||0),0):0;
-  const plan:JourneyPlan={kind:'swiss-journey',origin,destination,date:request.date,preference:request.preference,allowedModes:{...modes},gaps,createdAt:new Date().toISOString(),status:!segments.length?'unavailable':missing?'incomplete':hasFlight?'draft':'ground_route',title:`${origin.name} to ${destination.name}`,summary:hasFlight?'A flight-search draft with enabled Swiss ground transport.':segments.length?'An enabled ground-transport option.':'No complete route was verified using your enabled methods.',segments,flightSearches,duration:{minutes:total+(selectedMins===null?0:Math.max(0,selectedMins-parts)),complete:!missing&&segments.length>0,label:missing?'Partial duration — unresolved legs are excluded':hasFlight?'Indicative total with airport buffers; unknown layovers excluded':'Estimated journey time including known transfer waits'},warnings,research,sources:[{label:'Locations: Open-Meteo / GeoNames',url:'https://open-meteo.com/en/docs/geocoding-api'},{label:'Airports: OurAirports',url:airportData.source},{label:'Swiss timetables: Opendata.ch / opentransportdata.swiss',url:'https://transport.opendata.ch/'},{label:'Road geometry: OSRM / OpenStreetMap',url:'https://routing.openstreetmap.de/about.html'},{label:'Rail geometry: LocaliTea FOT infrastructure snapshot',url:'/maps/switzerland/data/country-manifest.json'}]};
+  const plan:JourneyPlan={kind:'swiss-journey',origin,destination,date:request.date,preference:request.preference,allowedModes:{...modes},gaps,createdAt:new Date().toISOString(),status:!segments.length?'unavailable':missing?'incomplete':hasFlight?'draft':'ground_route',title:`${origin.name} to ${destination.name}`,summary:hasFlight?'An unconfirmed international journey draft. Flight availability and fares are not verified, and Swiss ground timetables are not synchronized with an actual flight arrival.':segments.length?'An enabled ground-transport option.':'No complete route was verified using your enabled methods.',segments,flightSearches,duration:{minutes:total+(selectedMins===null?0:Math.max(0,selectedMins-parts)),complete:!missing&&segments.length>0,label:missing?'Partial duration — unresolved legs are excluded':hasFlight?'Indicative duration only; flights and ground connections are not synchronized. Includes airport buffers but excludes unknown layovers.':'Estimated journey time including known transfer waits'},warnings,research,sources:[{label:'Locations: Open-Meteo / GeoNames',url:'https://open-meteo.com/en/docs/geocoding-api'},{label:'Airports: OurAirports',url:airportData.source},{label:'Swiss timetables: Opendata.ch / opentransportdata.swiss',url:'https://transport.opendata.ch/'},{label:'Road geometry: OSRM / OpenStreetMap',url:'https://routing.openstreetmap.de/about.html'},{label:'Rail geometry: LocaliTea FOT infrastructure snapshot',url:'/maps/switzerland/data/country-manifest.json'}]};
   plan.map=await buildJourneyMap(plan,(a,b,walk)=>roadRoute(a,b,walk,fetcher,signal));
   return {ok:true,source:'https://transport.opendata.ch/',retrievedAt:plan.createdAt,data:plan};
 }

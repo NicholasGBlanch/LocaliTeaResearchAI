@@ -46,7 +46,7 @@ export async function runResearchAgent(input: AgentInput, options: Options = {})
   }
   record('skill.invoked', { name: researchSkill.name, version: researchSkill.version, instructions: researchSkill.instructions });
   const messages: Message[] = [
-    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Research tools are accessed through MCP and retrieve data from approved HTTPS sources. A specialized verification subagent checks generated journey plans before presentation. Persistent memory is not yet implemented.` },
+    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Research tools are accessed through MCP and retrieve data from approved HTTPS sources. A specialized verification subagent checks generated journey plans before presentation. Persistent travel preferences are stored locally in the browser with explicit user approval. Loaded preferences appear in the approved trip form. You cannot directly access browser storage or save preferences through tools.` },
     { role: 'user', content: input.prompt },
   ];
   const activeTools = input.journey ? toolDefinitions.filter(tool => tool.function.name === 'plan_swiss_journey') : toolDefinitions;

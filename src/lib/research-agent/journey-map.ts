@@ -48,7 +48,13 @@ export async function buildJourneyMap(plan:JourneyPlan,road:RoadLookup):Promise<
     }
     const last=plan.segments.at(-1);
     addPoint(coordinate(plan.destination),{segmentId:'destination',mode:last?.mode??(Object.keys(plan.allowedModes).find(key=>plan.allowedModes[key as Mode]) as Mode),label:`${plan.destination.name} · destination`,step:0,quality:'destination'});
-    plan.warnings.push('Only Swiss ground-route sections are plotted. Incoming flight lines show a short approximate approach from outside the map. Dashed lines are approximate; solid lines use returned road/walking geometry.');
+    plan.warnings.push(
+      'Only Swiss ground-route sections are plotted.' +
+      (plan.segments.some(s=>s.mode==='air')
+        ?' Incoming flight lines show a short approximate approach from outside the map.'
+        :'') +
+      ' Dashed lines are approximate; solid lines use returned road/walking geometry.'
+    );
   }catch{plan.warnings.push('The existing Swiss map assets could not be loaded; route cards remain available.');}
   return {type:'FeatureCollection',features};
 }
