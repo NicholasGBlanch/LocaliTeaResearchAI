@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "tmp/**",
+    // Exclude nested project copies and third-party map libraries.
+    "LocaliTeaNGB/**",
+    "public/maps/shared/vendor/**",
     "next-env.d.ts",
   ]),
 ]);

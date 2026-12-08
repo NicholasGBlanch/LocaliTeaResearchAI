@@ -156,7 +156,7 @@ async function load(){
   const b=country.manifest.bounds;map.fitBounds([[b[1],b[0]],[b[3],b[2]]],{paddingTopLeft:[35,85],paddingBottomRight:[35,145],animate:false});
   for(const[code,name]of Object.entries(db.meta.cantons))$('cantonFilter').add(new Option(name,code));
   for(const[code,g]of Object.entries(db.meta.languageGroups))$('languageFilter').add(new Option(g.label,code));
-  $('languageKeys').innerHTML=Object.entries(db.meta.languageGroups).map(([code,g])=>`<span><i class="swatch" style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('');
+  $('languageKeys').innerHTML=Object.values(db.meta.languageGroups).map(g=>`<span><i class="swatch" style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('');
   for(const id of ['search','minPopulation','maxPopulation','minSlider','maxSlider','unknownFilter','airportsLayer','railwaysLayer','travelFilter','cantonFilter','languageFilter','internationalType','domesticType'])$(id).disabled=false;
   $('recordCount').textContent=nf.format(places.length)+' permanent-settlement records';updateRange();rebuild();$('aboutContent').innerHTML=aboutContent();
   const id=new URLSearchParams(location.hash.slice(1)).get('place');if(id){const p=places.find(p=>p.id===id);if(p){$('minPopulation').value=0;$('maxPopulation').value=20000000;$('unknownFilter').checked=p.population.value===null;updateRange();rebuild();openPlace(p,{fromHash:true,animate:false});}else toast('That place is not in this atlas snapshot.');}

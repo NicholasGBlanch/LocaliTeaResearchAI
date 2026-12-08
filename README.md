@@ -12,6 +12,128 @@ use rule-based code (see [Recommendations](#recommendations)). The separate
 AI Travel Assistant uses OpenRouter. Adding countries to the map does not add
 new destinations to the database-backed trip planner.
 
+## AI Travel Research Agent
+
+The LocaliTea Research Agent researches Switzerland-bound journeys
+using an LLM-driven research loop, external transportation tools,
+Model Context Protocol (MCP), a reusable research skill, persistent
+travel preferences, and a specialized journey verification component.
+
+### Implemented capabilities
+
+- Domestic and international journey research.
+- User-controlled transportation permissions.
+- Swiss train, bus, public transport, and walking connections.
+- International flight-search candidates.
+- Interactive Swiss route visualization.
+- Persistent browser-based travel preferences.
+- MCP tool discovery and execution.
+- Structured journey verification.
+- Explicit external-request consent.
+- Exportable execution traces.
+- Sequential, observation-dependent research.
+
+### Running the research agent
+
+Use Node.js 24, the version used during final evaluation.
+
+Install dependencies:
+
+    npm ci
+
+Configure the environment according to the existing environment
+variable documentation below.
+
+The research agent requires an OpenRouter API key in .env.local.
+Never commit this file or expose API credentials.
+
+The evaluated model was openai/gpt-4o-mini.
+
+Start the application:
+
+    npm run dev
+
+Open http://localhost:3000 and navigate to the research agent.
+
+Supply an origin, Swiss destination, departure date, route
+preference, enabled transport modes, and external-request consent.
+
+### Reproducing agent tests
+
+Run the automated regression suite:
+
+    npm test
+
+Run the research-agent-specific tests:
+
+    npm run test:agent
+
+Run TypeScript verification:
+
+    npm run typecheck
+
+Run the production build:
+
+    npm run build
+
+Run a live command-line research demonstration:
+
+    npm run agent:trace -- --allow-external "Find Zurich, Switzerland, and verify its time zone."
+
+Live CLI traces are written to tmp/agent-traces as JSON and Markdown.
+
+The --allow-external flag explicitly authorizes requests to the
+model provider and public data sources.
+
+Run controlled backend validation:
+
+    node --import tsx scripts/final-backend-tests.ts
+
+Run controlled upstream failure and recovery tests:
+
+    node --import tsx scripts/final-recovery-tests.ts
+
+Live results may vary because model responses and external
+transportation data can change.
+
+### Final evaluation
+
+| Measurement | Result |
+|---|---:|
+| Baseline normal operation | 5/6 |
+| Baseline extreme-case robustness | 11/12 |
+| Overall baseline success | 16/18 (88.9%) |
+| Updated result after targeted T07 retest | 17/18 (94.4%) |
+| Automated regression tests previously passed | 154/154 |
+| Long-horizon demonstration | Completed |
+
+The updated success rate incorporates a targeted successful retest,
+not a complete rerun of the baseline evaluation.
+
+### Final project documentation
+
+- [Architecture](docs/final/architecture.md)
+- [Evaluation results](docs/final/evaluation.md)
+- [Failure analysis and improvements](docs/final/failure-analysis.md)
+- [Measured execution statistics](docs/final/trace-metrics.csv)
+- [Execution trace evidence](docs/final/traces/)
+
+### Research agent limitations
+
+Flight candidates are not verified live flight offers.
+International ground timetables are not synchronized with an
+actual selected flight. Complete fare optimization is unavailable.
+
+The verification subagent is a deterministic structural verifier,
+not a second LLM. Final natural-language summaries are not
+independently validated.
+
+MCP operates through in-process client/server communication.
+Persistent preferences are stored locally in the browser.
+
+The final documentation distinguishes live executions, controlled
+fixtures, component tests, unresolved failures, and targeted retests.
+
 ### Run your updated copy on Windows
 
 1. Stop the existing server with Ctrl+C. Extract this ZIP directly into the

@@ -1,0 +1,82 @@
+{
+  "testId": "T17",
+  "name": "Research consent denied",
+  "mode": "controlled_backend_test",
+  "input": {
+    "prompt": "Plan my Swiss journey.",
+    "allowExternalRequests": false,
+    "journey": {
+      "origin": "Zurich, Switzerland",
+      "destination": "Bern",
+      "date": "2026-12-22",
+      "preference": "fastest",
+      "modes": {
+        "air": true,
+        "train": true,
+        "bus": true,
+        "public": true,
+        "car": true,
+        "walk": true
+      }
+    }
+  },
+  "expectedStatus": 403,
+  "actualStatus": 403,
+  "externalCalls": 0,
+  "durationMs": 2,
+  "passed": true,
+  "response": {
+    "answer": "Approve external research before sending your request.",
+    "trace": {
+      "schemaVersion": 1,
+      "runId": "82ee3e6e-7dc9-4cb7-9a30-2768e6703f26",
+      "startedAt": "2026-12-08T20:40:50.517Z",
+      "mode": "test_fixture",
+      "requestedModel": "openai/gpt-4o-mini",
+      "status": "permission_denied",
+      "checkpointEvidence": false,
+      "events": [
+        {
+          "sequence": 1,
+          "at": "2026-12-08T20:40:50.518Z",
+          "type": "agent.configuration",
+          "data": {
+            "version": "1.3.0",
+            "model": "openai/gpt-4o-mini",
+            "modelSource": "research_default",
+            "routing": "Require tool-capable endpoints; no optional parallel_tool_calls filter."
+          }
+        },
+        {
+          "sequence": 2,
+          "at": "2026-12-08T20:40:50.518Z",
+          "type": "user.request",
+          "data": {
+            "prompt": "Plan my Swiss journey."
+          }
+        },
+        {
+          "sequence": 3,
+          "at": "2026-12-08T20:40:50.518Z",
+          "type": "permission.checked",
+          "data": {
+            "action": "send_request_to_model_and_public_search_providers",
+            "allowed": false,
+            "storage": "No server persistence. Trace returned to this browser tab only."
+          }
+        },
+        {
+          "sequence": 4,
+          "at": "2026-12-08T20:40:50.518Z",
+          "type": "run.finished",
+          "data": {
+            "status": "permission_denied",
+            "checkpointEvidence": false
+          }
+        }
+      ],
+      "finishedAt": "2026-12-08T20:40:50.518Z"
+    },
+    "error": "External requests were not approved."
+  }
+}

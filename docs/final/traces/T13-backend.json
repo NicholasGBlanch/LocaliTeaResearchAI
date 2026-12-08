@@ -1,0 +1,31 @@
+{
+  "testId": "T13",
+  "name": "Missing departure date",
+  "mode": "controlled_backend_test",
+  "input": {
+    "prompt": "Plan my Swiss journey.",
+    "allowExternalRequests": true,
+    "journey": {
+      "origin": "Zurich, Switzerland",
+      "destination": "Bern",
+      "date": "",
+      "preference": "fastest",
+      "modes": {
+        "air": true,
+        "train": true,
+        "bus": true,
+        "public": true,
+        "car": true,
+        "walk": true
+      }
+    }
+  },
+  "expectedStatus": 400,
+  "actualStatus": 400,
+  "externalCalls": 0,
+  "durationMs": 30,
+  "passed": true,
+  "response": {
+    "error": "Send a question up to 2,000 characters and an explicit allowExternalRequests boolean."
+  }
+}
