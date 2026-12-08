@@ -1,7 +1,7 @@
-import nextEnv from '@next/env';
+import { loadEnvConfig } from '@next/env';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { runResearchAgent } from '../src/lib/research-agent/agent';
-nextEnv.loadEnvConfig(process.cwd());
+loadEnvConfig(process.cwd());
 async function main() {
   const args = process.argv.slice(2);
   if (!args.includes('--allow-external')) throw new Error('To send your question to the model and public APIs and save its trace locally, add --allow-external. Use cities/stations instead of private addresses.');
