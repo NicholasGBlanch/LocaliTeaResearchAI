@@ -6,6 +6,11 @@ import type {AllowedModes} from '@/lib/research-agent/travel-modes';
 import type { MapDestination } from '@/lib/research-agent/map-destination';
 import JourneyMap from './journey-map';
 import type { JourneySegment, Mode, Preference } from '@/lib/research-agent/journey-types';
+import {
+  saveTravelMemory,
+  loadTravelMemory,
+  clearTravelMemory
+} from '@/lib/research-agent/memory';
 import styles from './journey-planner.module.css';
 
 const modes: { mode:Mode; name:string; symbol:string; description:string }[] = [
@@ -51,10 +56,112 @@ export default function JourneyPlanner({ initialDestination = null }: { initialD
   const [changed,setChanged]=useState(false);
   const [result,setResult]=useState<AgentResult|null>(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);
   const controller=useRef<AbortController|null>(null);
+
+  const [memoryMessage,setMemoryMessage]=useState('');
+  const [memoryEvents,setMemoryEvents]=useState<
+    { operation:string; at:string; success:boolean }[]
+  >([]);
+
+  const [runMemoryEvents,setRunMemoryEvents]=useState<
+    { operation:string; at:string; success:boolean }[]
+  >([]);
+
+  function recordMemory(operation:string,success:boolean) {
+    setMemoryEvents(previous=>[
+      ...previous.slice(-19),
+      {operation,at:new Date().toISOString(),success}
+    ]);
+  }
   function clearRoute(){if(result)setChanged(true);setResult(null);setError('');setSelectedId(null);}
   const selectLeg=useCallback((id:string)=>{setSelectedId(id);document.getElementById('journey-leg-'+id)?.scrollIntoView({behavior:'smooth',block:'nearest'});},[]);
+  function savePreferences() {
+    if (!origin.trim() || !preference) {
+      setMemoryMessage(
+        'Enter a starting city and route preference first.'
+      );
+      recordMemory('save',false);
+      return;
+    }
+
+    try {
+      const saved=saveTravelMemory(
+        window.localStorage,
+        {origin,preference,modes:allowed},
+        true
+      );
+
+      recordMemory('save',saved.ok);
+
+      setMemoryMessage(
+        saved.ok
+          ? 'Travel preferences saved to this browser.'
+          : saved.error
+      );
+    } catch {
+      recordMemory('save',false);
+      setMemoryMessage('Browser storage is unavailable.');
+    }
+  }
+
+  function loadPreferences() {
+    try {
+      const loaded=loadTravelMemory(
+        window.localStorage,
+        true
+      );
+
+      recordMemory('load',loaded.ok);
+
+      if (!loaded.ok) {
+        setMemoryMessage(loaded.error);
+        return;
+      }
+
+      if (!loaded.memory) {
+        setMemoryMessage('No saved preferences found.');
+        return;
+      }
+
+      setOrigin(loaded.memory.origin);
+      setPreference(loaded.memory.preference);
+      setAllowed({...loaded.memory.modes});
+
+      clearRoute();
+
+      setMemoryMessage(
+        'Saved preferences loaded. You can edit them before researching.'
+      );
+    } catch {
+      recordMemory('load',false);
+      setMemoryMessage('Browser storage is unavailable.');
+    }
+  }
+
+  function clearPreferences() {
+    try {
+      const cleared=clearTravelMemory(
+        window.localStorage,
+        true
+      );
+
+      recordMemory('clear',cleared.ok);
+
+      setMemoryMessage(
+        cleared.ok
+          ? 'Saved preferences cleared.'
+          : cleared.error
+      );
+    } catch {
+      recordMemory('clear',false);
+      setMemoryMessage('Browser storage is unavailable.');
+    }
+  }
+
   async function submit(event:React.FormEvent) {
     event.preventDefault();if(busy||unsupportedDestination||!preference||!MODE_KEYS.some(m=>allowed[m]))return;setChanged(false);setBusy(true);setError('');setResult(null);controller.current=new AbortController();
+    setRunMemoryEvents(memoryEvents.map(event=>({...event})));
+    setMemoryEvents([]);
+
     const request={origin:origin.trim(),destination:destination.trim(),date,preference,modes:allowed};
     const prompt=`Plan my one-way journey for one adult to Switzerland. Use plan_swiss_journey with these exact traveler choices: ${JSON.stringify(request)}. Research air search links, trains, bus/public routes, then car or short walking gaps, using only enabled modes. Never use a disabled method. Return the structured plan through the tool; do not claim live flight availability or verified lowest fares.`;
     try {
@@ -65,9 +172,22 @@ export default function JourneyPlanner({ initialDestination = null }: { initialD
     } catch(problem) {setError(problem instanceof Error&&problem.name==='AbortError'?'Search cancelled. Any model request already sent may still be billed.':'Could not reach the planner. Check your connection and server, then retry.');}
     finally {setBusy(false);controller.current=null;}
   }
+  function exportTrace() {
+    if (!result) return null;
+
+    return {
+      ...result.trace,
+      browserMemory: {
+        source: 'client-reported',
+        storage: 'localStorage',
+        operations: runMemoryEvents
+      }
+    };
+  }
+
   function traceMarkdown() {
     if(!result)return;
-    download(`LocaliTea-journey-${result.trace.runId}.md`,['# LocaliTea Journey Execution Trace','',`Run: ${result.trace.runId}`,`Mode: ${result.trace.mode}`,`Status: ${result.trace.status}`,'',...result.trace.events.flatMap(e=>[`## ${e.sequence}. ${e.type}`,e.at,'','```json',JSON.stringify(e.data,null,2),'```','']),'## Final response','',result.answer||result.error||'(No final response)'].join('\n'),'text/markdown');
+    download(`LocaliTea-journey-${result.trace.runId}.md`,['# LocaliTea Journey Execution Trace','',`Run: ${result.trace.runId}`,`Mode: ${result.trace.mode}`,`Status: ${result.trace.status}`,'',...result.trace.events.flatMap(e=>[`## ${e.sequence}. ${e.type}`,e.at,'','```json',JSON.stringify(e.data,null,2),'```','']),'## Browser memory activity (client-reported)','','```json',JSON.stringify(runMemoryEvents,null,2),'```','','## Final response','',result.answer||result.error||'(No final response)'].join('\n'),'text/markdown');
   }
   const plan=result?.journey;
   return <section aria-labelledby="journey-title" className={styles.planner}>
@@ -82,6 +202,54 @@ export default function JourneyPlanner({ initialDestination = null }: { initialD
         </div>
         {unsupportedDestination && <p className={styles.error} role="status">Trip research currently supports destinations in Switzerland. {mapSelection?.name} is in {mapSelection?.countryName}; choose a Swiss destination to research a route.</p>}
         <fieldset className={styles.modeField} disabled={busy}><legend>Which methods can be used?</legend><div className={styles.modeToggles}>{modes.map(m=><label key={m.mode} className={`${styles.modeToggle} ${allowed[m.mode]?styles.modeEnabled:''}`}><input type="checkbox" role="switch" checked={allowed[m.mode]} onChange={e=>{setAllowed({...allowed,[m.mode]:e.target.checked});clearRoute();}}/><span>{m.name}</span><small>{allowed[m.mode]?'On':'Off'}</small></label>)}</div><p>Off means never use it. If the enabled methods cannot cover the trip, LocaliTea will show the gap.</p>{!MODE_KEYS.some(m=>allowed[m])&&<p role="alert">Enable at least one transport method.</p>}</fieldset>
+        <fieldset
+          className={styles.modeField}
+          disabled={busy}
+        >
+          <legend>Remember my preferences</legend>
+
+          <p>
+            Save your starting city and transport preferences
+            in this browser for future journeys.
+          </p>
+
+          <div className={styles.exports}>
+            <button
+              type="button"
+              onClick={savePreferences}
+            >
+              Save preferences
+            </button>
+
+            <button
+              type="button"
+              onClick={loadPreferences}
+            >
+              Load preferences
+            </button>
+
+            <button
+              type="button"
+              onClick={clearPreferences}
+            >
+              Clear preferences
+            </button>
+          </div>
+
+          {memoryMessage&&(
+            <p role="status">{memoryMessage}</p>
+          )}
+
+          {memoryEvents.length>0&&(
+            <details>
+              <summary>Memory activity</summary>
+              <pre>
+                {JSON.stringify(memoryEvents,null,2)}
+              </pre>
+            </details>
+          )}
+        </fieldset>
+
         <label className={styles.consent}><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} disabled={busy}/><span>Allow LocaliTea to send these city-level trip details to the AI and public route sources. One-way, one adult; no tickets are purchased.</span></label>
         <div className={styles.formFooter}><p>Air options → trains → buses and local transit → car or walking gaps</p><button type="submit" disabled={busy||unsupportedDestination||!consent||!MODE_KEYS.some(m=>allowed[m])}>{busy?'Researching your route…':'Find my route'} <span aria-hidden="true">↗</span></button>{busy&&<button type="button" className={styles.cancel} onClick={()=>controller.current?.abort()}>Cancel</button>}</div>
       </form>
@@ -108,6 +276,6 @@ export default function JourneyPlanner({ initialDestination = null }: { initialD
       <details className={styles.more}><summary>Timing, prices and assumptions</summary><ul>{plan.warnings.map(w=><li key={w}>{w}</li>)}</ul><p>There is no verified total fare. Ticket prices, flight availability, ride availability and traffic need checking before booking.</p></details>
       <details className={styles.more}><summary>Sources and research order</summary><ol>{plan.research.map(r=><li key={r.phase}><strong>{r.phase}</strong> · {r.status.replaceAll('_',' ')}<p>{r.detail}</p></li>)}</ol><div className={styles.sourceList}>{plan.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a>)}</div><p>Researched {plan.createdAt}. Road data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Improve the map</a>.</p></details>
     </>}
-    {result&&<details className={styles.more}><summary>Agent trace and downloads</summary><p>Run {result.trace.runId} · {result.trace.mode} · {result.trace.status}. Review before sharing: the export includes your trip details.</p><div className={styles.exports}><button type="button" onClick={traceMarkdown}>Download trace (.md)</button><button type="button" onClick={()=>download(`LocaliTea-journey-${result.trace.runId}.json`,JSON.stringify(result.trace,null,2),'application/json')}>Download JSON</button></div><pre>{JSON.stringify(result.trace,null,2)}</pre></details>}
+    {result&&<details className={styles.more}><summary>Agent trace and downloads</summary><p>Run {result.trace.runId} · {result.trace.mode} · {result.trace.status}. Review before sharing: the export includes your trip details.</p><div className={styles.exports}><button type="button" onClick={traceMarkdown}>Download trace (.md)</button><button type="button" onClick={()=>download(`LocaliTea-journey-${result.trace.runId}.json`,JSON.stringify(exportTrace(),null,2),'application/json')}>Download JSON</button></div><pre>{JSON.stringify(exportTrace(),null,2)}</pre></details>}
   </section>;
 }
