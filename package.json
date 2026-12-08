@@ -16,7 +16,7 @@
     "test:integration": "tsx --test --test-concurrency=1 \"tests/integration/**/*.test.ts\"",
     "test:e2e": "tsx scripts/e2e.ts",
     "agent:trace": "node --import tsx scripts/agent-trace.ts",
-    "test:agent": "node --import tsx --test tests/unit/research-agent.test.ts tests/unit/journey.test.ts tests/unit/journey-map.test.ts"
+    "test:agent": "node --import tsx --test tests/unit/research-agent.test.ts tests/unit/journey.test.ts tests/unit/journey-map.test.ts tests/unit/verification-agent.test.ts"
   },
   "engines": {
     "node": ">=22.18.0"
@@ -48,3 +48,4 @@
     "typescript": "^5"
   }
 }
+

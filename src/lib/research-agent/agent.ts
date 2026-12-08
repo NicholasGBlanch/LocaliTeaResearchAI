@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+﻿import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { researchSkill } from './skill';
 import { sameModes } from './travel-modes';
@@ -6,6 +6,7 @@ import { journeySchema } from './journey';
 import { classifyProviderError } from './provider-error';
 import { executeTool, readJsonBounded, toolDefinitions } from './tools';
 import type { JourneyPlan } from './journey-types';
+import { verifyJourney } from './verification-agent';
 import type { AgentInput, AgentResult, Message, RunTrace } from './types';
 
 export const MAX_MODEL_CALLS = 5;
@@ -44,7 +45,7 @@ export async function runResearchAgent(input: AgentInput, options: Options = {})
   }
   record('skill.invoked', { name: researchSkill.name, version: researchSkill.version, instructions: researchSkill.instructions });
   const messages: Message[] = [
-    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Tools use direct HTTPS, not MCP. Subagent and persistent memory are not yet implemented.` },
+    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Tools use direct HTTPS, not MCP. A specialized verification subagent checks generated journey plans before presentation. Persistent memory is not yet implemented.` },
     { role: 'user', content: input.prompt },
   ];
   const activeTools = input.journey ? toolDefinitions.filter(tool => tool.function.name === 'plan_swiss_journey') : toolDefinitions;
@@ -106,8 +107,45 @@ export async function runResearchAgent(input: AgentInput, options: Options = {})
           if (mismatch) result = { ok: false, code: 'TRIP_CONSTRAINT_MISMATCH', error: 'Use these approved trip fields without changing them: ' + JSON.stringify(approved) };
           else if (!activeTools.some(tool => tool.function.name === call.function.name)) result = { ok: false, code: 'UNKNOWN_TOOL', error: 'This tool is unavailable for the approved request.' };
           else result = await executeTool(call.function.name, args, fetcher, runSignal);
+          if (
+            call.function.name === 'plan_swiss_journey' &&
+            result.ok &&
+            result.data &&
+            typeof result.data === 'object' &&
+            'kind' in result.data &&
+            result.data.kind === 'swiss-journey'
+          ) {
+            const candidate = result.data as JourneyPlan;
+
+            record('subagent.started', {
+              agent: 'Journey Verification Agent',
+              callId: call.id,
+              input: candidate
+            });
+
+            const verification = verifyJourney(candidate, approved);
+
+            record('subagent.finished', {
+              callId: call.id,
+              ...verification
+            });
+
+            if (verification.passed) {
+              journey = candidate;
+            } else {
+              journey = undefined;
+
+              result = {
+                ok: false,
+                code: 'JOURNEY_VERIFICATION_FAILED',
+                error: verification.findings
+                  .map(f => f.message)
+                  .join('; ')
+              };
+            }
+          }
+
           if (result.ok) successfulTools++;
-          if (call.function.name === 'plan_swiss_journey' && result.ok && result.data && typeof result.data === 'object' && 'kind' in result.data && result.data.kind === 'swiss-journey') journey = result.data as JourneyPlan;
           record('tool.finished', { callId: call.id, name: call.function.name, durationMs: Date.now() - start, result });
         }
         messages.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(result) });
@@ -138,3 +176,4 @@ export async function handleResearchRequest(request: Request, options: Options =
   const status = result.trace.status === 'permission_denied' ? 403 : result.trace.status === 'limit_reached' ? 422 : result.error ? (result.trace.events.some(event => event.type === 'setup.error') ? 503 : 502) : 200;
   return json(result, status);
 }
+

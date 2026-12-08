@@ -128,6 +128,32 @@ test('complete LLM loop exposes server-produced journey cards, not model-invente
  };
  const result=await runResearchAgent({prompt:'Plan this trip.',allowExternalRequests:true,journey:approved},{apiKey:'fixture-key',fetch:mock});
  assert.equal(result.trace.status,'completed');assert.equal(result.journey?.kind,'swiss-journey');assert.equal(result.trace.checkpointEvidence,false);assert.equal(modelCount,2);
+
+ const started = result.trace.events.find(
+   event => event.type === 'subagent.started'
+ );
+
+ const finished = result.trace.events.find(
+   event => event.type === 'subagent.finished'
+ );
+
+ assert.ok(started, 'Subagent invocation must be recorded');
+ assert.ok(finished, 'Subagent result must be recorded');
+
+ assert.ok(
+   started.sequence < finished.sequence,
+   'Subagent trace events must be in execution order'
+ );
+
+ assert.equal(
+   (finished.data as { passed: boolean }).passed,
+   true
+ );
+
+ assert.ok(
+   (finished.data as { checksPerformed: number })
+     .checksPerformed > 0
+ );
 });
 
 test('LLM cannot silently change the date or route preference from the approved form',async()=>{
