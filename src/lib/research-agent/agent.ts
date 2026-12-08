@@ -1,10 +1,11 @@
-﻿import { randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { researchSkill } from './skill';
 import { sameModes } from './travel-modes';
 import { journeySchema } from './journey';
 import { classifyProviderError } from './provider-error';
-import { executeTool, readJsonBounded, toolDefinitions } from './tools';
+import { readJsonBounded, toolDefinitions } from './tools';
+import { executeMcpTool } from './mcp-client';
 import type { JourneyPlan } from './journey-types';
 import { verifyJourney } from './verification-agent';
 import type { AgentInput, AgentResult, Message, RunTrace } from './types';
@@ -45,7 +46,7 @@ export async function runResearchAgent(input: AgentInput, options: Options = {})
   }
   record('skill.invoked', { name: researchSkill.name, version: researchSkill.version, instructions: researchSkill.instructions });
   const messages: Message[] = [
-    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Tools use direct HTTPS, not MCP. A specialized verification subagent checks generated journey plans before presentation. Persistent memory is not yet implemented.` },
+    { role: 'system', content: `${researchSkill.instructions}${input.journey ? '\nApproved trip form: ' + JSON.stringify(input.journey) + '. Use plan_swiss_journey with these exact fields. Do not change the date, preference or allowed transport modes.' : ''}\nCurrent UTC time: ${trace.startedAt}. You have at most ${MAX_TOOL_CALLS} tool calls. Research tools are accessed through MCP and retrieve data from approved HTTPS sources. A specialized verification subagent checks generated journey plans before presentation. Persistent memory is not yet implemented.` },
     { role: 'user', content: input.prompt },
   ];
   const activeTools = input.journey ? toolDefinitions.filter(tool => tool.function.name === 'plan_swiss_journey') : toolDefinitions;
@@ -106,7 +107,14 @@ export async function runResearchAgent(input: AgentInput, options: Options = {})
           const mismatch = approved && call.function.name === 'plan_swiss_journey' && (!actual?.success || actual.data.date !== approved.date || actual.data.preference !== approved.preference || actual.data.origin.toLowerCase() !== approved.origin.trim().toLowerCase() || actual.data.destination.toLowerCase() !== approved.destination.trim().toLowerCase() || !sameModes(actual.data.modes,approved.modes));
           if (mismatch) result = { ok: false, code: 'TRIP_CONSTRAINT_MISMATCH', error: 'Use these approved trip fields without changing them: ' + JSON.stringify(approved) };
           else if (!activeTools.some(tool => tool.function.name === call.function.name)) result = { ok: false, code: 'UNKNOWN_TOOL', error: 'This tool is unavailable for the approved request.' };
-          else result = await executeTool(call.function.name, args, fetcher, runSignal);
+          else result = await executeMcpTool(
+            call.function.name,
+            args,
+            fetcher,
+            runSignal,
+            activeTools.map(tool => tool.function.name),
+            record
+          );
           if (
             call.function.name === 'plan_swiss_journey' &&
             result.ok &&
